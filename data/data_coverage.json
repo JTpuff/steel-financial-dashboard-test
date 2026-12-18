@@ -1,16 +1,20 @@
 {
-  "actual_company_years": 12,
+  "actual_company_years": 16,
   "anomalies": [],
   "companies": [
     {
       "annual_actual_years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
         "2021",
         "2022",
         "2023",
         "2024",
         "2025"
       ],
-      "annual_coverage": 5,
+      "annual_coverage": 9,
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "arcelormittal",
@@ -32,11 +36,7 @@
         "2013",
         "2014",
         "2015",
-        "2016",
-        "2017",
-        "2018",
-        "2019",
-        "2020"
+        "2016"
       ],
       "price_coverage_years": [
         "2006",
@@ -906,7 +906,7 @@
       "unreviewed_discovered_reports": 0
     }
   ],
-  "generated_at": "2026-12-18T03:41:28+00:00",
+  "generated_at": "2026-12-18T03:48:08+00:00",
   "notes": "Only published issuer/regulator records count, model reference data excluded.",
   "reference_model_excluded": true,
   "target_company_years": 200,

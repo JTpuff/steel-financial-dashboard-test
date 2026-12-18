@@ -1,12 +1,12 @@
 # Data Coverage Report
 
-As of 2026-12-18T03:41:28+00:00. Full fiscal years: 2006–2025.
+As of 2026-12-18T03:48:08+00:00. Full fiscal years: 2006–2025.
 
-Target company-years: 200; actual: 12; independently verified: 0.
+Target company-years: 200; actual: 16; independently verified: 0.
 
 | Company | Annual /20 | Independently verified /20 | Quarterly periods | Price observations | Archived/HTML | Source report links |
 |---|---:|---:|---:|---:|---:|---:|
-| arcelormittal | 5 | 0 | 3 | 5031 | 23 | 23 |
+| arcelormittal | 9 | 0 | 3 | 5031 | 23 | 23 |
 | baosteel | 0 | 0 | 0 | 4862 | 0 | 0 |
 | valin | 0 | 0 | 0 | 4862 | 0 | 0 |
 | china_oriental | 7 | 0 | 0 | 4931 | 0 | 0 |
