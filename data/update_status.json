@@ -1,0 +1,73 @@
+{
+  "tasks": {
+    "financials": {
+      "changed_records": 0,
+      "errors": [],
+      "last_attempt": "2026-12-17T13:08:32+00:00",
+      "processed": 40,
+      "status": "no_new_data"
+    },
+    "fx_ecb": {
+      "changed_records": 0,
+      "errors": [
+        "ECB fetch/parse: 404 Client Error: Not Found for url: https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A?format=csvdata&lastNObservations=60"
+      ],
+      "last_attempt": "2026-12-17T13:03:00+00:00",
+      "processed": 0,
+      "status": "partial_error"
+    },
+    "prices": {
+      "changed_records": 0,
+      "errors": [
+        "arcelormittal: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/MT?range=20y&interval=1d",
+        "baosteel: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/600019.SS?range=20y&interval=1d",
+        "valin: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000932.SZ?range=20y&interval=1d",
+        "china_oriental: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/0581.HK?range=20y&interval=1d",
+        "anggang: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000898.SZ?range=20y&interval=1d",
+        "shougang: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000959.SZ?range=20y&interval=1d",
+        "nanjing: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/600282.SS?range=20y&interval=1d",
+        "maanshan: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/600808.SS?range=20y&interval=1d",
+        "citic_special: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000708.SZ?range=20y&interval=1d",
+        "hebei: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000709.SZ?range=20y&interval=1d"
+      ],
+      "last_attempt": "2026-12-17T13:03:02+00:00",
+      "processed": 0,
+      "status": "partial_error"
+    },
+    "reports": {
+      "changed_records": 0,
+      "errors": [
+        "arcelormittal 2025A: 403 Client Error: Forbidden for url: https://cdn.arcelormittal.com/media/zeadv1yz/4q25-arcelormittal-earnings-release.pdf",
+        "arcelormittal 2025A: 403 Client Error: Forbidden for url: https://cdn.arcelormittal.com/media/g5obzl05/annual-report-2025.pdf"
+      ],
+      "last_attempt": "2026-12-17T13:04:54+00:00",
+      "processed": 2,
+      "status": "partial_error"
+    },
+    "sec_financials": {
+      "changed_records": 0,
+      "errors": [
+        "SEC issuer source: 403 Client Error: Forbidden for url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001243429.json"
+      ],
+      "last_attempt": "2026-12-17T13:02:59+00:00",
+      "processed": 0,
+      "status": "partial_error"
+    },
+    "sec_reports": {
+      "changed_records": 0,
+      "errors": [
+        "SEC reports source: 403 Client Error: Forbidden for url: https://data.sec.gov/submissions/CIK0001243429.json"
+      ],
+      "last_attempt": "2026-12-17T13:03:00+00:00",
+      "processed": 0,
+      "status": "partial_error"
+    },
+    "validation": {
+      "changed_records": 0,
+      "errors": [],
+      "last_attempt": "2026-12-17T14:53:14+00:00",
+      "processed": 50,
+      "status": "no_new_data"
+    }
+  }
+}

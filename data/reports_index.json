@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "archive_path": null,
+      "company": "arcelormittal",
+      "disclosure_date": "2026-02-05",
+      "download_status": "linked_pdf_not_archived",
+      "error": "403 Client Error: Forbidden for url: https://cdn.arcelormittal.com/media/zeadv1yz/4q25-arcelormittal-earnings-release.pdf",
+      "last_attempt": "2026-12-17T13:04:53+00:00",
+      "period": "2025A",
+      "source_type": "issuer_website",
+      "source_url": "https://cdn.arcelormittal.com/media/zeadv1yz/4q25-arcelormittal-earnings-release.pdf",
+      "type": "pdf",
+      "verification_status": "parsed",
+      "version": "4Q25 earnings release (FY 2025 & FY 2024 comparative)"
+    },
+    {
+      "archive_path": null,
+      "company": "arcelormittal",
+      "disclosure_date": "2026-03-06",
+      "download_status": "linked_pdf_not_archived",
+      "error": "403 Client Error: Forbidden for url: https://cdn.arcelormittal.com/media/g5obzl05/annual-report-2025.pdf",
+      "last_attempt": "2026-12-17T13:04:54+00:00",
+      "period": "2025A",
+      "source_type": "issuer_website",
+      "source_url": "https://cdn.arcelormittal.com/media/g5obzl05/annual-report-2025.pdf",
+      "type": "pdf",
+      "verification_status": "parsed",
+      "version": "2025 Form 20-F Annual Report"
+    }
+  ],
+  "schema_version": "4.0"
+}
