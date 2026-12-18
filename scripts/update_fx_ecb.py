@@ -14,12 +14,72 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load, save, setup_logging, report_attempt, utcnow
 
-API = 'https://data-api.ecb.europa.eu/service/data/EXR/D.USD+ CNY+HKD.EUR.SP00.A'.replace(' ','')
+API = 'https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A'
 PARAMS = {'format': 'csvdata', 'lastNObservations': '60'}
 # Use per-currency queries if the compact multi-series key is blocked at source.
 FALLBACKS = {'USD':'https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A',
              'CNY':'https://data-api.ecb.europa.eu/service/data/EXR/D.CNY.EUR.SP00.A',
              'HKD':'https://data-api.ecb.europa.eu/service/data/EXR/D.HKD.EUR.SP00.A'}
+ECB_STATIC = ('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.csv',
+              'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.csv')
+
+
+def parse_static_ecb_csv(text, today=None, source=ECB_STATIC[0]):
+    """ECB's independently published reference-rate CSV, dated and EUR-based."""
+    records=csv.DictReader(io.StringIO(text.lstrip('\ufeff')))
+    columns={x.strip().upper():x for x in (records.fieldnames or [])}
+    if not {'DATE','USD','CNY'}.issubset(columns):
+        raise ValueError('ECB static reference CSV missing Date, USD or CNY')
+    normal=[]
+    for item in records:
+        day=(item.get(columns['DATE']) or '').strip()
+        for ccy in ('USD','CNY','HKD'):
+            if ccy not in columns:continue
+            rate=(item.get(columns[ccy]) or '').strip()
+            if rate and rate.upper() not in ('N/A','-'):
+                normal.append({'TIME_PERIOD':day,'CURRENCY':ccy,'OBS_VALUE':rate})
+    out=io.StringIO()
+    writer=csv.DictWriter(out,fieldnames=['TIME_PERIOD','CURRENCY','OBS_VALUE'])
+    writer.writeheader();writer.writerows(normal)
+    parsed=parse_ecb(out.getvalue(),today)
+    for entry in parsed:
+        entry['source']=source
+    return parsed
+
+
+def fetch_official_ecb(client):
+    """Combined API, then independent static publication, then single-series API."""
+    failures=[]
+    try:
+        r=client.get(API,params=PARAMS,timeout=30,headers={'Accept':'text/csv'})
+        r.raise_for_status()
+        return parse_ecb(r.text)
+    except (requests.RequestException,ValueError) as exc:
+        failures.append(f'combined API: {exc}')
+    for url in ECB_STATIC:
+        try:
+            r=client.get(url,timeout=30,headers={'Accept':'text/csv'})
+            r.raise_for_status()
+            return parse_static_ecb_csv(r.text,source=r.url)
+        except (requests.RequestException,ValueError) as exc:
+            failures.append(f'static CSV: {exc}')
+    contents=[]
+    for ccy,url in FALLBACKS.items():
+        try:
+            item=client.get(url,params=PARAMS,timeout=30,headers={'Accept':'text/csv'})
+            item.raise_for_status();contents.append(item.text)
+        except requests.RequestException as exc:
+            if ccy in ('USD','CNY'):
+                raise ValueError('; '.join(failures)+f'; required {ccy} series: {exc}') from exc
+            logging.warning('Optional ECB HKD series unavailable: %s',exc)
+    reader=[]
+    for text in contents:
+        reader.extend(csv.DictReader(io.StringIO(text.lstrip('\ufeff'))))
+    out=io.StringIO();writer=csv.DictWriter(out,fieldnames=['TIME_PERIOD','OBS_VALUE','CURRENCY'])
+    writer.writeheader()
+    for item in reader:
+        writer.writerow({k:item.get(k,'') for k in ('TIME_PERIOD','OBS_VALUE','CURRENCY')})
+    return parse_ecb(out.getvalue())
 
 
 def parse_ecb(text, today=None):
@@ -71,30 +131,7 @@ def run(session=None):
     errors=[];changed=0; processed=0
     try:
         client = session or requests.Session()
-        response = client.get(API, params=PARAMS, timeout=30,
-                              headers={'User-Agent': 'SteelDashboardV4/4.0 data research'})
-        try:
-            response.raise_for_status()
-            rows = parse_ecb(response.text)
-        except (requests.RequestException,ValueError) as primary:
-            logging.warning('ECB combined series failed: %s; trying individual series',primary)
-            contents=[]
-            for ccy,url in FALLBACKS.items():
-                try:
-                    item=client.get(url,params=PARAMS,timeout=30,
-                        headers={'User-Agent':'SteelDashboardV4/4.0 data research'})
-                    item.raise_for_status();contents.append(item.text)
-                except requests.RequestException as e:
-                    if ccy in ('USD','CNY'):raise ValueError(f'ECB {ccy} official series unavailable: {e}') from e
-                    logging.warning('Optional HKD unavailable: %s',e)
-            reader=[]
-            for text in contents:
-                import io
-                for item in csv.DictReader(io.StringIO(text.lstrip('\ufeff'))):reader.append(item)
-            out=io.StringIO();writer=csv.DictWriter(out,fieldnames=['TIME_PERIOD','OBS_VALUE','CURRENCY']);writer.writeheader()
-            for item in reader:
-                writer.writerow({k:item.get(k,'') for k in ('TIME_PERIOD','OBS_VALUE','CURRENCY')})
-            rows=parse_ecb(out.getvalue())
+        rows = fetch_official_ecb(client)
         processed=len(rows)
         old=load('fx_history.json', {'schema_version':'4.0','records':[]})
         existing={r['date']:r for r in old.get('records', [])}

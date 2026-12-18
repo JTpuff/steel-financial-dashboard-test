@@ -1,13 +1,16 @@
 {
-  "actual_company_years": 2,
+  "actual_company_years": 12,
   "anomalies": [],
   "companies": [
     {
       "annual_actual_years": [
+        "2021",
+        "2022",
+        "2023",
         "2024",
         "2025"
       ],
-      "annual_coverage": 2,
+      "annual_coverage": 5,
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "arcelormittal",
@@ -33,10 +36,7 @@
         "2017",
         "2018",
         "2019",
-        "2020",
-        "2021",
-        "2022",
-        "2023"
+        "2020"
       ],
       "price_coverage_years": [],
       "price_observation_count": 0,
@@ -210,8 +210,16 @@
       "unreviewed_discovered_reports": 0
     },
     {
-      "annual_actual_years": [],
-      "annual_coverage": 0,
+      "annual_actual_years": [
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "annual_coverage": 7,
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "china_oriental",
@@ -220,7 +228,6 @@
         "ebitda",
         "fcf",
         "nfd",
-        "revenue",
         "roce",
         "roe"
       ],
@@ -237,14 +244,7 @@
         "2015",
         "2016",
         "2017",
-        "2018",
-        "2019",
-        "2020",
-        "2021",
-        "2022",
-        "2023",
-        "2024",
-        "2025"
+        "2018"
       ],
       "price_coverage_years": [],
       "price_observation_count": 0,
@@ -686,7 +686,7 @@
       "unreviewed_discovered_reports": 0
     }
   ],
-  "generated_at": "2026-12-17T14:53:14+00:00",
+  "generated_at": "2026-12-18T03:13:51+00:00",
   "notes": "Only published issuer/regulator records count, model reference data excluded.",
   "reference_model_excluded": true,
   "target_company_years": 200,

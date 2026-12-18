@@ -1,11 +1,12 @@
 {
   "tasks": {
     "financials": {
-      "changed_records": 0,
+      "changed_records": 20,
       "errors": [],
-      "last_attempt": "2026-12-17T13:08:32+00:00",
-      "processed": 40,
-      "status": "no_new_data"
+      "last_attempt": "2026-12-18T03:12:22+00:00",
+      "last_successful_update": "2026-12-18T03:12:22+00:00",
+      "processed": 90,
+      "status": "updated"
     },
     "fx_ecb": {
       "changed_records": 0,
@@ -65,8 +66,8 @@
     "validation": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-17T14:53:14+00:00",
-      "processed": 50,
+      "last_attempt": "2026-12-18T03:13:51+00:00",
+      "processed": 120,
       "status": "no_new_data"
     }
   }

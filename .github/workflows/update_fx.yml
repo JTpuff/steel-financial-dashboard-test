@@ -5,15 +5,17 @@ on:
       rate:
         description: 'Verified CFETS central parity: CNY per USD'
         type: string
-        required: true
+        required: false
       rate_date:
         description: 'Rate date YYYY-MM-DD'
         type: string
-        required: true
+        required: false
       source_url:
         description: 'Official CFETS citation URL for this exact rate'
         type: string
-        required: true
+        required: false
+  schedule:
+    - cron: '45 7 * * 1-5'
 permissions:
   contents: write
 concurrency:
@@ -27,22 +29,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Verify quote input / preserve last good value if none
+      - name: Update official ECB EUR-cross automatically or accept reviewed CFETS parity
         env:
           RATE: ${{ inputs.rate }}
           RATE_DATE: ${{ inputs.rate_date }}
           SOURCE_URL: ${{ inputs.source_url }}
         run: |
-          if [ -n "$RATE" ] && [ -n "$RATE_DATE" ] && [ -n "$SOURCE_URL" ]; then
+          if [ -n "$RATE" ] || [ -n "$RATE_DATE" ] || [ -n "$SOURCE_URL" ]; then
+            if [ -z "$RATE" ] || [ -z "$RATE_DATE" ] || [ -z "$SOURCE_URL" ]; then
+              echo 'To supply CFETS, all three fields are required' >&2
+              exit 1
+            fi
             python scripts/update_fx.py --rate "$RATE" --date "$RATE_DATE" --source-url "$SOURCE_URL"
           else
-            python scripts/update_fx.py || echo 'No verified official CFETS rate supplied; retain last known rate'
+            python scripts/update_fx_ecb.py || echo 'ECB feed failed; preserve existing official cross rate and report failure'
           fi
       - name: Commit changed FX status only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/fx.json data/update_status.json
+          git add data/fx.json data/fx_history.json data/update_status.json
           if ! git diff --cached --quiet; then git commit -m 'data: record verified FX or attempted update'; git pull --rebase origin main; git push origin HEAD:main; fi
       - name: Publish update log even when no data was added
         if: always()
@@ -53,6 +59,13 @@ jobs:
             data/update_status.json
             logs/*.log
 
-      - name: Verify cited manual parity submission
+      - name: Verify actual FX source outcome
         if: always()
-        run: python scripts/assert_pipeline_health.py fx
+        env:
+          RATE: ${{ inputs.rate }}
+        run: |
+          if [ -n "$RATE" ]; then
+            python scripts/assert_pipeline_health.py fx
+          else
+            python scripts/assert_pipeline_health.py fx_ecb
+          fi

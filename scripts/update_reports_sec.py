@@ -1,9 +1,10 @@
-"""Discover ArcelorMittal SEC 20-F filing index pages from issuer submissions.
+"""Discover ArcelorMittal SEC 20-F filing index pages, including older filing pages.
 
 Only published SEC accession numbers are linked; no PDF URLs are guessed.
 Always identify the issuer and require form/date/primary-document metadata.
 """
 import logging
+import os
 import re
 import sys
 from datetime import date
@@ -46,13 +47,46 @@ def extract(payload, today=None):
     return results
 
 
+def historic_submission_files(payload):
+    """Older SEC filings are exposed in separate data.sec.gov/submissions files."""
+    files=(payload.get('filings') or {}).get('files') or []
+    names=[]
+    for item in files:
+        filename=item.get('name','')
+        if re.fullmatch(r'CIK\d{10}-submissions-\d{3}\.json',filename):
+            names.append(filename)
+    return list(dict.fromkeys(names))
+
+
+def extract_older(payload, today=None):
+    """A secondary filing JSON contains arrays at its root, unlike the main JSON."""
+    wrapper={'cik':CIK,'name':'ArcelorMittal S.A.',
+             'filings':{'recent':payload}}
+    return extract(wrapper,today)
+
+
 def run(session=None):
     setup_logging('sec_reports');errors=[];updated=0;processed=0
     try:
+        contact=os.environ.get('SEC_USER_AGENT','').strip()
+        if not contact or '@' not in contact:
+            raise ValueError('SEC_USER_AGENT must contain a valid contact email (Actions secret)')
         c=session or requests.Session()
-        response=c.get(URL,timeout=35,headers={'User-Agent':'GlobalSteelDashboardV4 financial-research public repo jtpuff/steel-financial-dashboard'})
+        response=c.get(URL,timeout=35,headers={'User-Agent':contact})
         response.raise_for_status()
-        candidate=extract(response.json());processed=len(candidate)
+        main=response.json()
+        candidate=extract(main)
+        # SEC's recent[] is not a 20-year archive. Retrieve historical pages explicitly.
+        for filename in historic_submission_files(main):
+            try:
+                r=c.get(f'https://data.sec.gov/submissions/{filename}',timeout=35,
+                        headers={'User-Agent':contact,
+                                 'Accept':'application/json'})
+                r.raise_for_status()
+                candidate.extend(extract_older(r.json()))
+            except (requests.RequestException,ValueError,KeyError,TypeError) as exc:
+                errors.append(f'SEC older submissions {filename}: {exc}')
+        processed=len(candidate)
         if not candidate:raise ValueError('No eligible annual 20-F indexes in recent SEC submissions')
         data=load('reports_index.json',{'schema_version':'4.0','records':[]})
         index={(x['company'],x['period'],x['source_url']):x for x in data.get('records',[])}

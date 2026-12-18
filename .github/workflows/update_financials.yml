@@ -18,7 +18,12 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python scripts/update_financials.py
+      - name: Ingest local issuer CSV and independently attempt SEC source discovery
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python scripts/update_financials.py || echo 'Issuer CSV ingestion needs attention; see update status'
+          python scripts/update_sec_financials.py || echo 'SEC feed unavailable; keep previously verified financial facts'
       - run: python scripts/validate_data.py
       - run: pytest -q
       - name: Commit if new issuer facts were published
@@ -35,3 +40,6 @@ jobs:
           path: |
             data/update_status.json
             logs/*.log
+      - name: Fail transparently if actual financial source attempts failed
+        if: always()
+        run: python scripts/assert_pipeline_health.py financials sec_financials

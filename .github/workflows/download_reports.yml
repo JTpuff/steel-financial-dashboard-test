@@ -18,6 +18,10 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Discover SEC annual filing indexes independently of issuer PDF access
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/update_reports_sec.py || echo 'SEC index discovery unavailable; keep existing report links'
       - name: Download vetted disclosures and preserve failure states
         run: |
           python scripts/download_reports.py || echo 'Some reports unavailable; recorded in logs'
@@ -40,4 +44,4 @@ jobs:
 
       - name: Fail transparently if sources failed (after saving diagnostics)
         if: always()
-        run: python scripts/assert_pipeline_health.py reports
+        run: python scripts/assert_pipeline_health.py sec_reports reports

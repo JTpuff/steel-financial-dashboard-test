@@ -1,12 +1,23 @@
-"""Download ONLY vetted document URLs from data/report_candidates.json.
+"""Archive vetted PDFs, fall back to same-period official SEC/issuer document links.
 
-Check MIME and binary signatures. Do not follow paywall/CAPTCHA; keep errors.
+403s must never be bypassed; a verified HTML filing link is useful as a report
+reference but is NEVER mislabelled as a downloaded PDF.
 """
 import hashlib,sys,logging,requests
 from urllib.parse import urlparse
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from common import ROOT,load,save,setup_logging,report_attempt,utcnow
+
+
+def same_period_official_link(company, period, index):
+    """Fallback only to an already enumerated, dated issuer/regulator report."""
+    candidates=[r for r in index.values()
+                if r.get('company')==company and r.get('period')==period
+                and r.get('type')=='html' and r.get('verification_status') in ('parsed','validated','independently_verified')
+                and r.get('source_type') in ('SEC_submissions_discovery','issuer_website','official_regulator')
+                and str(r.get('source_url','')).startswith('https://')]
+    return sorted(candidates,key=lambda r:(r.get('disclosure_date') or '',r['source_url']),reverse=True)[0] if candidates else None
 
 def validate_pdf(blob):
     """Verify signature, trailer and xref/reader integrity; no fabricated archive."""
@@ -66,8 +77,11 @@ def run():
                 previous=index.get(key)
                 if previous and previous.get('download_status') in ('downloaded','linked_html') and not (previous.get('download_status')=='downloaded' and not (ROOT/str(previous.get('archive_path') or '__missing__')).is_file()):
                     continue
+                fallback=same_period_official_link(c['company'],c['period'],index)
                 index[key]={**c,'download_status':'linked_pdf_not_archived','error':str(e),
-                            'last_attempt':utcnow(), 'archive_path':None}
+                            'last_attempt':utcnow(), 'archive_path':None,
+                            'fallback_report_url':fallback['source_url'] if fallback else None,
+                            'fallback_report_type':'linked_html_not_pdf' if fallback else None}
             # Preserve the externally published URL and report failed local archive.
     if new or errs:
         old['records']=list(index.values());save('reports_index.json',old)

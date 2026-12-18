@@ -49,3 +49,29 @@ python scripts/generate_action_health_report.py --runs action_runs.json
 ## 注意 GitHub 旧文件清理与合并
 
 由于原仓库 main 未能读取，**不提供猜测性的删库列表**。先在临时仓库/分支部署并比较 `git diff --name-status`，核对旧 `data/` 中已核实财务数据和 PDF 是否未被替换；之后才分文件合并。只可删除经确认无引用的重复产物或临时日志。不要将本包强制推送覆盖原 main。
+
+## 2026-12-18 抓取修复版：与最新交付文件匹配的操作
+
+本版增加 `FIX_REPORT_2026-12-18.md`，不能宣称线上所有抓取已成功。最新工作流实际名称及对应 Python：
+
+| Actions 中的名称 | 脚本 | 运行意图 |
+| --- | --- | --- |
+| Data Validation | `scripts/validate_data.py` | 先验证原有数据结构 |
+| Financial Statement Update | `scripts/update_financials.py`、`scripts/update_sec_financials.py` | 本地真实 CSV + SEC 增量核实资料 |
+| Daily Price Update | `scripts/import_prices.py`、`scripts/update_prices.py` | Yahoo 失败后尝试 A 股 Eastmoney / 美股 Stooq |
+| FX Rate Update | `scripts/update_fx_ecb.py` 或 `scripts/update_fx.py` | **不填写参数**可自动取 ECB；全部三项填写可录入已核实 CFETS 中间价 |
+| Financial Report Archive | `scripts/update_reports_sec.py`、`scripts/download_reports.py` | SEC 索引 HTML 备用及合法 PDF 下载 |
+| Official Source Incremental Update | `scripts/update_sec_financials.py`、`scripts/update_reports_sec.py`、`scripts/update_fx_ecb.py` | 官方财务/年报索引/汇率更新 |
+| Official Report Link Discovery | `scripts/discover_reports.py` | 仅发现待核实的链接 |
+| Import Sourced Price and Share CSV | `scripts/import_prices.py` | 来源可追踪的价格和股数导入 |
+| GitHub Pages Deployment | `pages.yml` | 发布测试页面 |
+
+在 `Settings → Secrets and variables → Actions → New repository secret` 添加 `SEC_USER_AGENT`，内容示例：`SteelDashboard/4.1 contact: you@your-company.example`。必须替换为自己可接收联络的有效邮箱；不得上传至版本库。若无有效邮箱，SEC 适配器会明确失败，其它来源不受影响。
+
+请将本项目目录中的**内容及目录树**放到独立测试仓库（不用覆盖旧生产库），然后依次运行 `Data Validation` → `FX Rate Update`（参数留空）→ `Daily Price Update` → `Financial Report Archive` → `Financial Statement Update`。任何红色运行请在 `data/update_status.json` 查看来源错误；任何绿色运行仍须查看 `changed_records` 及数据文件是否真的新增记录。特别注意：`Daily Price Update` 可能仅对 9 个 A 股/NYSE 中的部分返回数据，对 HKEX 仍可能缺失。
+
+本地命令：`python3 -m pip install -r requirements.txt && PYTHONPATH=. pytest -q && node --check app.js && node tests/test_frontend.mjs && python3 scripts/validate_data.py`。实际 GitHub Actions 结果及所需 20 年财务覆盖仍待联网运行并验证。
+
+## 本轮实际追加的原文财务数据（真实年度资料）
+
+已从用户现有的 ArcelorMittal 2023 Form 20-F 和中国东方集团 2019–2025 年报 PDF 核对损益表，新增可重复执行的 `scripts/import_local_annual_statements.py` 及 `imports/financials/locally_verified_annual_reports_2019_2025.csv`。包括营业收入、正数口径的销售成本、毛利、营业利润、归属母公司的净利润。中国东方原币种 RMB 千元已转成 CNY million。新增收入数据**不是模拟数据**。连同之前已有 ArcelorMittal 2024–2025，覆盖率为 **12/200 公司年**（独立二次核验 0/200），不是全部完成。公开网站引用原报告名称及官网/交易所首页，私有 OneDrive 直链和 PDF 二进制不打包到公共 GitHub 项目。

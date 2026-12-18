@@ -48,7 +48,7 @@ def run():
                 errors.append('Missing or hash-mismatched archived PDF '+repr(archived))
     for p in prices:
         c=next((x for x in companies if x['id']==p.get('company')),None)
-        if not c or p.get('currency')!=c['trade_currency'] or p.get('date','9999')>date.today().isoformat() or p.get('close',0)<=0:
+        if not c or p.get('currency')!=c['trade_currency'] or p.get('date','9999')>date.today().isoformat() or p.get('close',0)<=0 or p.get('price_type') not in ('raw_unadjusted_eod','adjusted_eod','vendor_eod_adjustment_unspecified'):
             errors.append('Invalid price observation '+repr((p.get('company'),p.get('date'))))
     for sh in load('prices.json',{}).get('shares_outstanding',[]):
         c=next((x for x in companies if x['id']==sh.get('company')),None)

@@ -97,3 +97,7 @@
 ### 2026-12-17 continuation
 
 Includes a conservative exchange/issuer CSV price and issued-share importer, Yahoo host fallback, independent official-report link discovery queue, PDF reader/hash checks, ECB separate-series fallback, truthful non-green source failure status, historical market-cap date safeguards, and source/provenance unit tests. The dashboard still has partial financial coverage and the original remote `main` branch was not accessible; deploy to staging first. Chinese steps: `README_ZH_DEPLOY.md`.
+
+## Source acquisition repair (2026-12-18)
+
+The current source-fix archive adds verified-by-document transcription of annual consolidated P&L lines from user-held original PDFs for ArcelorMittal FY2021–2023 and China Oriental FY2019–2025. Together with FY2024–2025 ArcelorMittal data, the updated dashboard covers **12 of 200** target issuer-years, **zero** independently second-verified, **zero** externally fetched historical close records, **zero** downloaded report PDFs. Test baseline: **55 Python tests passing**; all 9 workflow YAML files parse; browser acceptance passes. Network and real GitHub Actions execution remain unverified. Original PDF source titles, issuer source index links and conversion basis are preserved in each row; no private OneDrive link is published. See `FIX_REPORT_2026-12-18.md` and the final section of `README_ZH_DEPLOY.md` for instructions and limitations.

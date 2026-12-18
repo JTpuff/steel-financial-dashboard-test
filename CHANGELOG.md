@@ -23,3 +23,16 @@ Inherited V4.0 new-repository project with 26 Python tests and 6 workflow defini
 - Preserved all existing financial records, model reference snapshots, and verified source report links.
 - Added source/financial-model/workflow regression tests; prevented historical market cap from using a later dated share count.
 - GitHub online deployment and Actions verification blocked by network policy; never claimed success.
+
+## 2026-12-18 | External-source repair candidate
+- Independent Yahoo → Eastmoney/Stooq per-listing EOD price adapters; preserves historical data and distinguishes ambiguous vendor adjustment basis.
+- ECB official static reference CSV fallback for invalid/unavailable EXR combined series; scheduled automated FX workflow.
+- SEC archived 20-F submissions pagination, real SEC_USER_AGENT contact requirement, and same-period regulator HTML report fallback for inaccessible issuer PDFs.
+- Financial workflow tries SEC XBRL source after CSV import; hard-fails accurately on source problems following persisted diagnostics.
+- Market cap only from raw unadjusted close plus same-date independently verified actual issued shares.
+- 10 new automated regression cases; coverage unchanged until real external financial facts are acquired. See FIX_REPORT_2026-12-18.md.
+
+## 2026-12-18 | Recover historical income statement data from provided annual reports
+- Source-backed transcription of FY2021–2023 ArcelorMittal and FY2019–2025 China Oriental annual consolidated P&Ls; 50 input facts plus 20 calculated gross margin metrics.
+- Coverage raised from 2/200 to 12/200 reported company-years, still 0/200 second-source independently verified.
+- References use public issuer/HKEX landing pages + precise original report filename; do not disclose private OneDrive URLs or copy original private PDFs into GitHub artifacts.

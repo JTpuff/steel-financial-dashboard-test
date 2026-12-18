@@ -5,6 +5,7 @@ an unambiguous full-year calendar accounting period from a filed 20-F. It does n
 claim independent source-document verification; rows are tagged 'parsed'.
 """
 import logging
+import os
 import math
 import re
 import sys
@@ -79,9 +80,12 @@ def extract(payload, today=None):
 def run(session=None):
     setup_logging('sec_financials');errors=[];updated=0;found=0
     try:
+        contact=os.environ.get('SEC_USER_AGENT','').strip()
+        if not contact or '@' not in contact:
+            raise ValueError('SEC_USER_AGENT must provide an identifiable contact email in GitHub Actions secret')
         client=session or requests.Session()
         response=client.get(URL,timeout=35,headers={
-          'User-Agent':'GlobalSteelDashboardV4 financial-research contact: public repository jtpuff/steel-financial-dashboard',
+          'User-Agent':contact,
           'Accept':'application/json'})
         response.raise_for_status()
         incoming=extract(response.json());found=len(incoming)
