@@ -9,13 +9,12 @@
       "status": "updated"
     },
     "fx_ecb": {
-      "changed_records": 0,
-      "errors": [
-        "ECB fetch/parse: 404 Client Error: Not Found for url: https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A?format=csvdata&lastNObservations=60"
-      ],
-      "last_attempt": "2026-12-17T13:03:00+00:00",
-      "processed": 0,
-      "status": "partial_error"
+      "changed_records": 60,
+      "errors": [],
+      "last_attempt": "2026-12-18T03:36:07+00:00",
+      "last_successful_update": "2026-12-18T03:36:07+00:00",
+      "processed": 60,
+      "status": "updated"
     },
     "import_prices": {
       "changed_records": 0,
