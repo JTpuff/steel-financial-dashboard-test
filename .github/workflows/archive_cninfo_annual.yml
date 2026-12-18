@@ -1,0 +1,76 @@
+name: China Annual PDF Review Archive
+on:
+  workflow_dispatch:
+    inputs:
+      company:
+        description: 'Company ID (baosteel, valin, anggang, shougang, nanjing, maanshan, citic_special, hebei)'
+        required: true
+        type: choice
+        options:
+          - baosteel
+          - valin
+          - anggang
+          - shougang
+          - nanjing
+          - maanshan
+          - citic_special
+          - hebei
+      year:
+        description: 'Fiscal year (2006–2025)'
+        required: true
+        type: string
+      max_documents:
+        description: 'Maximum PDFs to archive (1–30)'
+        required: false
+        default: '4'
+permissions:
+  contents: write
+concurrency:
+  group: dashboard-data-writes
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Archive original PDFs for subsequent human source verification
+        continue-on-error: true
+        env:
+          ISSUER: ${{ inputs.company }}
+          YEAR: ${{ inputs.year }}
+          MAX_DOCS: ${{ inputs.max_documents }}
+        run: |
+          python scripts/archive_cninfo_reports.py --company "$ISSUER" --year "$YEAR" --max-documents "$MAX_DOCS"
+      - name: Validate files and data contracts
+        run: |
+          python scripts/validate_data.py
+          PYTHONPATH=. python -m pytest -q
+      - name: Commit review queue and hashes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/discovered_reports.json data/update_status.json data/data_coverage.json DATA_COVERAGE_REPORT.md
+          if [ -d reports ]; then find reports -type f -name '*.pdf' -print0 | xargs -0 -r git add --; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: archive unreviewed CNINFO annual PDFs'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Upload archival diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: china-pdf-review-status
+          path: |
+            data/discovered_reports.json
+            data/update_status.json
+            logs/*.log
+      - name: Fail transparently if archives failed
+        if: always()
+        run: python scripts/assert_pipeline_health.py cninfo_archive

@@ -55,8 +55,17 @@ def run():
         if not c or sh.get('type')!='issued_outstanding' or sh.get('market')!=c['market'] or sh.get('count',0)<=0 or sh.get('date','9999')>date.today().isoformat():
             errors.append('Invalid issued share record '+repr((sh.get('company'),sh.get('date'))))
     for d in discoveries:
-        if d.get('verification_status')!='discovered' or d.get('download_status')!='discovered_unreviewed':
+        if d.get('verification_status')!='discovered' or d.get('download_status') not in ('discovered_unreviewed','downloaded_unreviewed'):
             errors.append('Discovery improperly marked verified '+repr(d.get('source_url')))
+        if d.get('download_status')=='downloaded_unreviewed':
+            archived=d.get('archive_path')
+            if (not archived or not str(archived).startswith('reports/')
+                    or '..' in Path(archived).parts):
+                errors.append('Invalid unreviewed PDF archive reference '+repr(archived))
+            else:
+                file=ROOT/archived
+                if not file.is_file() or not d.get('sha256') or hashlib.sha256(file.read_bytes()).hexdigest()!=d['sha256']:
+                    errors.append('Unreviewed PDF missing/hash mismatch '+repr(archived))
     for company in companies:
         cid=company['id'];rows=[r for r in data if r['company']==cid];pp=[r for r in prices if r['company']==cid]
         rr=[r for r in reports if r['company']==cid and r.get('download_status') in ('downloaded','linked_html','linked_pdf_not_archived')]
