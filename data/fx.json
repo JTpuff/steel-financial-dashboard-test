@@ -6,7 +6,7 @@
   "note": "Manual USD/CNY may be entered in browser for display only; HKD requires separate official rate.",
   "quote": "CNY per USD (ECB EUR-cross, not CFETS parity)",
   "rate_date": "2026-12-17",
-  "retrieved_at": "2026-12-18T03:48:08+00:00",
+  "retrieved_at": "2026-12-18T06:00:28+00:00",
   "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A",
   "source_type": "official_ECB_EUR_cross_not_CFETS_parity",
   "status": "parsed_official_cross"
