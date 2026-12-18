@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+.DS_Store
+.venv/
+node_modules/
+local_browser_qa.png
+SOURCE_PROBE_LOCAL.json
+GITHUB_ACTIONS_ONLINE_VERIFICATION.json
+logs/
+*.log
+.env
+reports/**/*.part
