@@ -17,23 +17,20 @@
       "processed": 0,
       "status": "partial_error"
     },
-    "prices": {
+    "import_prices": {
       "changed_records": 0,
-      "errors": [
-        "arcelormittal: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/MT?range=20y&interval=1d",
-        "baosteel: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/600019.SS?range=20y&interval=1d",
-        "valin: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000932.SZ?range=20y&interval=1d",
-        "china_oriental: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/0581.HK?range=20y&interval=1d",
-        "anggang: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000898.SZ?range=20y&interval=1d",
-        "shougang: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000959.SZ?range=20y&interval=1d",
-        "nanjing: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/600282.SS?range=20y&interval=1d",
-        "maanshan: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/600808.SS?range=20y&interval=1d",
-        "citic_special: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000708.SZ?range=20y&interval=1d",
-        "hebei: 403 Client Error: Forbidden for url: https://query1.finance.yahoo.com/v8/finance/chart/000709.SZ?range=20y&interval=1d"
-      ],
-      "last_attempt": "2026-12-17T13:03:02+00:00",
+      "errors": [],
+      "last_attempt": "2026-12-18T03:29:35+00:00",
       "processed": 0,
-      "status": "partial_error"
+      "status": "no_new_data"
+    },
+    "prices": {
+      "changed_records": 48858,
+      "errors": [],
+      "last_attempt": "2026-12-18T03:29:38+00:00",
+      "last_successful_update": "2026-12-18T03:29:38+00:00",
+      "processed": 10,
+      "status": "updated"
     },
     "reports": {
       "changed_records": 0,
@@ -66,7 +63,7 @@
     "validation": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-18T03:13:51+00:00",
+      "last_attempt": "2026-12-18T03:29:39+00:00",
       "processed": 120,
       "status": "no_new_data"
     }
