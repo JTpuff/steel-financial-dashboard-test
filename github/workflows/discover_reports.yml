@@ -1,0 +1,50 @@
+name: Official Report Link Discovery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 3'
+permissions:
+  contents: write
+concurrency:
+  group: dashboard-data-writes
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Search official regulator and issuer indexes, independent failures
+        run: |
+          python scripts/discover_reports.py || echo 'Some indexes inaccessible; previous links remain preserved'
+          python scripts/validate_data.py
+      - name: Regression tests
+        run: |
+          PYTHONPATH=. python -m pytest -q
+          node --check app.js
+      - name: Persist discovery queue and attempt status
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/discovered_reports.json data/update_status.json data/data_coverage.json DATA_COVERAGE_REPORT.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: update unreviewed official report discoveries'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Archive run diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-discovery-status
+          path: |
+            data/update_status.json
+            logs/*.log
+
+      - name: Fail transparently if sources failed (after saving diagnostics)
+        if: always()
+        run: python scripts/assert_pipeline_health.py discover_reports
