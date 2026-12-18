@@ -3,7 +3,7 @@
     "financials": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-17T13:08:32+00:00",
+      "last_attempt": "2026-12-18T02:42:13+00:00",
       "processed": 40,
       "status": "no_new_data"
     },
@@ -65,7 +65,7 @@
     "validation": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-17T14:53:14+00:00",
+      "last_attempt": "2026-12-18T02:42:13+00:00",
       "processed": 50,
       "status": "no_new_data"
     }
