@@ -1,10 +1,10 @@
 {
   "tasks": {
     "financials": {
-      "changed_records": 20,
+      "changed_records": 4,
       "errors": [],
-      "last_attempt": "2026-12-18T03:12:22+00:00",
-      "last_successful_update": "2026-12-18T03:12:22+00:00",
+      "last_attempt": "2026-12-21T04:57:44+00:00",
+      "last_successful_update": "2026-12-21T04:57:44+00:00",
       "processed": 90,
       "status": "updated"
     },
@@ -41,7 +41,7 @@
     "sec_financials": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-18T06:00:26+00:00",
+      "last_attempt": "2026-12-21T04:57:44+00:00",
       "processed": 54,
       "status": "no_new_data"
     },
@@ -55,8 +55,8 @@
     "validation": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-21T03:01:58+00:00",
-      "processed": 164,
+      "last_attempt": "2026-12-21T04:57:45+00:00",
+      "processed": 168,
       "status": "no_new_data"
     }
   }

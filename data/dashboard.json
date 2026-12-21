@@ -1,5 +1,5 @@
 {
-  "last_successful_update": "2026-12-18T03:48:06+00:00",
+  "last_successful_update": "2026-12-21T04:57:44+00:00",
   "notice": "No independently verified financial records yet. Model references may be shown separately.",
   "records": [
     {
@@ -1266,6 +1266,166 @@
       "unit": "USD million",
       "value": 327.0,
       "verification_status": "parsed"
+    },
+    {
+      "accession": "0001243429-18-000007",
+      "calculation_method": "operating_income/revenue",
+      "company": "arcelormittal",
+      "components": [
+        {
+          "metric": "operating_income",
+          "period": "2017A",
+          "source_document": "SEC 20-F 0001243429-18-000007 / ifrs-full:ProfitLossFromOperatingActivities",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342918000007/0001243429-18-000007-index.htm",
+          "unit": "USD million",
+          "value": 5434.0
+        },
+        {
+          "metric": "revenue",
+          "period": "2017A",
+          "source_document": "SEC 20-F 0001243429-18-000007 / ifrs-full:Revenue",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342918000007/0001243429-18-000007-index.htm",
+          "unit": "USD million",
+          "value": 68679.0
+        }
+      ],
+      "currency": "USD",
+      "disclosure_date": "2018-02-15",
+      "extraction_date": "2026-12-18T03:48:06+00:00",
+      "metric": "operating_margin",
+      "period": "2017A",
+      "reporting_basis": "SEC XBRL ifrs-full",
+      "scope": "ArcelorMittal consolidated group",
+      "source_document": "SEC 20-F 0001243429-18-000007 / ifrs-full:ProfitLossFromOperatingActivities",
+      "source_type": "calculated_from_source_facts",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342918000007/0001243429-18-000007-index.htm",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1243429/000124342918000007/0001243429-18-000007-index.htm"
+      ],
+      "unit": "ratio",
+      "value": 0.07912171114896839,
+      "verification_status": "parsed",
+      "xbrl_concept": "ifrs-full:ProfitLossFromOperatingActivities"
+    },
+    {
+      "accession": "0001243429-19-000005",
+      "calculation_method": "operating_income/revenue",
+      "company": "arcelormittal",
+      "components": [
+        {
+          "metric": "operating_income",
+          "period": "2018A",
+          "source_document": "SEC 20-F 0001243429-19-000005 / ifrs-full:ProfitLossFromOperatingActivities",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342919000005/0001243429-19-000005-index.htm",
+          "unit": "USD million",
+          "value": 6539.0
+        },
+        {
+          "metric": "revenue",
+          "period": "2018A",
+          "source_document": "SEC 20-F 0001243429-19-000005 / ifrs-full:RevenueFromContractsWithCustomers",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342919000005/0001243429-19-000005-index.htm",
+          "unit": "USD million",
+          "value": 76033.0
+        }
+      ],
+      "currency": "USD",
+      "disclosure_date": "2019-02-25",
+      "extraction_date": "2026-12-18T03:48:06+00:00",
+      "metric": "operating_margin",
+      "period": "2018A",
+      "reporting_basis": "SEC XBRL ifrs-full",
+      "scope": "ArcelorMittal consolidated group",
+      "source_document": "SEC 20-F 0001243429-19-000005 / ifrs-full:ProfitLossFromOperatingActivities",
+      "source_type": "calculated_from_source_facts",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342919000005/0001243429-19-000005-index.htm",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1243429/000124342919000005/0001243429-19-000005-index.htm"
+      ],
+      "unit": "ratio",
+      "value": 0.08600213065379506,
+      "verification_status": "parsed",
+      "xbrl_concept": "ifrs-full:ProfitLossFromOperatingActivities"
+    },
+    {
+      "accession": "0001243429-20-000004",
+      "calculation_method": "operating_income/revenue",
+      "company": "arcelormittal",
+      "components": [
+        {
+          "metric": "operating_income",
+          "period": "2019A",
+          "source_document": "SEC 20-F 0001243429-20-000004 / ifrs-full:ProfitLossFromOperatingActivities",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342920000004/0001243429-20-000004-index.htm",
+          "unit": "USD million",
+          "value": -627.0
+        },
+        {
+          "metric": "revenue",
+          "period": "2019A",
+          "source_document": "SEC 20-F 0001243429-20-000004 / ifrs-full:RevenueFromContractsWithCustomers",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342920000004/0001243429-20-000004-index.htm",
+          "unit": "USD million",
+          "value": 70615.0
+        }
+      ],
+      "currency": "USD",
+      "disclosure_date": "2020-03-03",
+      "extraction_date": "2026-12-18T03:48:06+00:00",
+      "metric": "operating_margin",
+      "period": "2019A",
+      "reporting_basis": "SEC XBRL ifrs-full",
+      "scope": "ArcelorMittal consolidated group",
+      "source_document": "SEC 20-F 0001243429-20-000004 / ifrs-full:ProfitLossFromOperatingActivities",
+      "source_type": "calculated_from_source_facts",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342920000004/0001243429-20-000004-index.htm",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1243429/000124342920000004/0001243429-20-000004-index.htm"
+      ],
+      "unit": "ratio",
+      "value": -0.008879133328612902,
+      "verification_status": "parsed",
+      "xbrl_concept": "ifrs-full:ProfitLossFromOperatingActivities"
+    },
+    {
+      "accession": "0001243429-21-000004",
+      "calculation_method": "operating_income/revenue",
+      "company": "arcelormittal",
+      "components": [
+        {
+          "metric": "operating_income",
+          "period": "2020A",
+          "source_document": "SEC 20-F 0001243429-21-000004 / ifrs-full:ProfitLossFromOperatingActivities",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342921000004/0001243429-21-000004-index.htm",
+          "unit": "USD million",
+          "value": 2110.0
+        },
+        {
+          "metric": "revenue",
+          "period": "2020A",
+          "source_document": "SEC 20-F 0001243429-21-000004 / ifrs-full:RevenueFromContractsWithCustomers",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342921000004/0001243429-21-000004-index.htm",
+          "unit": "USD million",
+          "value": 53270.0
+        }
+      ],
+      "currency": "USD",
+      "disclosure_date": "2021-03-08",
+      "extraction_date": "2026-12-18T03:48:06+00:00",
+      "metric": "operating_margin",
+      "period": "2020A",
+      "reporting_basis": "SEC XBRL ifrs-full",
+      "scope": "ArcelorMittal consolidated group",
+      "source_document": "SEC 20-F 0001243429-21-000004 / ifrs-full:ProfitLossFromOperatingActivities",
+      "source_type": "calculated_from_source_facts",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342921000004/0001243429-21-000004-index.htm",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1243429/000124342921000004/0001243429-21-000004-index.htm"
+      ],
+      "unit": "ratio",
+      "value": 0.03960953632438521,
+      "verification_status": "parsed",
+      "xbrl_concept": "ifrs-full:ProfitLossFromOperatingActivities"
     },
     {
       "calculation_method": "operating_income/revenue",

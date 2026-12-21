@@ -1,6 +1,6 @@
 # Data Coverage Report
 
-As of 2026-12-21T03:01:58+00:00. Full fiscal years: 2006–2025.
+As of 2026-12-21T04:57:45+00:00. Full fiscal years: 2006–2025.
 
 Target company-years: 200; actual: 16; independently verified: 0.
 
