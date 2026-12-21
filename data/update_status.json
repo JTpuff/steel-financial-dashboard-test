@@ -18,15 +18,15 @@
     "import_prices": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-18T03:29:35+00:00",
+      "last_attempt": "2026-12-21T03:01:54+00:00",
       "processed": 0,
       "status": "no_new_data"
     },
     "prices": {
-      "changed_records": 48858,
+      "changed_records": 10,
       "errors": [],
-      "last_attempt": "2026-12-18T03:29:38+00:00",
-      "last_successful_update": "2026-12-18T03:29:38+00:00",
+      "last_attempt": "2026-12-21T03:01:58+00:00",
+      "last_successful_update": "2026-12-21T03:01:58+00:00",
       "processed": 10,
       "status": "updated"
     },
@@ -55,7 +55,7 @@
     "validation": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-18T06:00:28+00:00",
+      "last_attempt": "2026-12-21T03:01:58+00:00",
       "processed": 164,
       "status": "no_new_data"
     }

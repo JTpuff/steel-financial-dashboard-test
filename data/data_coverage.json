@@ -61,7 +61,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 5031,
+      "price_observation_count": 5032,
       "quarterly_actual_periods": [
         "2024Q4",
         "2025Q3",
@@ -155,7 +155,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -245,7 +245,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -335,7 +335,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4931,
+      "price_observation_count": 4932,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -425,7 +425,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -515,7 +515,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -605,7 +605,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -695,7 +695,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -785,7 +785,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -875,7 +875,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4863,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -906,7 +906,7 @@
       "unreviewed_discovered_reports": 0
     }
   ],
-  "generated_at": "2026-12-18T06:00:28+00:00",
+  "generated_at": "2026-12-21T03:01:58+00:00",
   "notes": "Only published issuer/regulator records count, model reference data excluded.",
   "reference_model_excluded": true,
   "target_company_years": 200,
