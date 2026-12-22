@@ -7,6 +7,7 @@ on:
       - 'scripts/preview_v4_migration.py'
       - 'config/v4_target_companies.json'
       - 'tests/test_build_v4_universe.py'
+      - 'tests/test_v4_coverage.py'
       - '.github/workflows/v4_universe_build.yml'
   workflow_dispatch:
 permissions:
@@ -31,9 +32,11 @@ jobs:
           obj=json.loads(Path('build/v4_universe.json').read_text())
           assert len(obj['companies']) == 10
           assert len(obj['coverage']) == 200
+          assert obj['complete_verified_company_years'] <= obj['company_years_with_verified_observations']
           print('V4 issuer slots:', len(obj['companies']))
           print('V4 annual slots:', len(obj['coverage']))
-          print('Verified issuer-years:', obj['verified_company_years'])
+          print('Partial verified issuer-years:', obj['company_years_with_verified_observations'])
+          print('Complete verified issuer-years:', obj['complete_verified_company_years'])
           PY
       - uses: actions/upload-artifact@v4
         with:
