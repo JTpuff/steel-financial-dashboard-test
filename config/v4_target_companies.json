@@ -1,12 +1,12 @@
 [
-{"id":"baosteel","ticker":"600019.SH","yahoo_ticker":"600019.SS"},
-{"id":"anggang","ticker":"000898.SZ","yahoo_ticker":"000898.SZ"},
-{"id":"valin","ticker":"000932.SZ","yahoo_ticker":"000932.SZ"},
-{"id":"baotou","ticker":"600010.SH","yahoo_ticker":"600010.SS"},
-{"id":"shandong","ticker":"600022.SH","yahoo_ticker":"600022.SS"},
-{"id":"hebei","ticker":"000709.SZ","yahoo_ticker":"000709.SZ"},
-{"id":"taiyuan","ticker":"000825.SZ","yahoo_ticker":"000825.SZ"},
-{"id":"nanjing","ticker":"600282.SH","yahoo_ticker":"600282.SS"},
-{"id":"maanshan","ticker":"600808.SH","yahoo_ticker":"600808.SS"},
-{"id":"liuzhou","ticker":"601003.SH","yahoo_ticker":"601003.SS"}
+ {"id":"baosteel","name":"Baoshan Iron & Steel","name_cn":"宝山钢铁股份有限公司","ticker":"600019","yahoo_ticker":"600019.SS","market":"SSE","exchange":"SSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"anggang","name":"Angang Steel","name_cn":"鞍钢股份有限公司","ticker":"000898","yahoo_ticker":"000898.SZ","market":"SZSE","exchange":"SZSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"valin","name":"Hunan Valin Steel","name_cn":"湖南华菱钢铁股份有限公司","ticker":"000932","yahoo_ticker":"000932.SZ","market":"SZSE","exchange":"SZSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"baotou","name":"Baotou Steel","name_cn":"内蒙古包钢钢联股份有限公司","ticker":"600010","yahoo_ticker":"600010.SS","market":"SSE","exchange":"SSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"shandong","name":"Shandong Iron & Steel","name_cn":"山东钢铁股份有限公司","ticker":"600022","yahoo_ticker":"600022.SS","market":"SSE","exchange":"SSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"hebei","name":"HBIS","name_cn":"河钢股份有限公司","ticker":"000709","yahoo_ticker":"000709.SZ","market":"SZSE","exchange":"SZSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"taiyuan","name":"Taiyuan Iron & Steel Stainless","name_cn":"山西太钢不锈钢股份有限公司","ticker":"000825","yahoo_ticker":"000825.SZ","market":"SZSE","exchange":"SZSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"nanjing","name":"Nanjing Iron & Steel","name_cn":"南京钢铁股份有限公司","ticker":"600282","yahoo_ticker":"600282.SS","market":"SSE","exchange":"SSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"maanshan","name":"Maanshan Iron & Steel","name_cn":"马鞍山钢铁股份有限公司","ticker":"600808","yahoo_ticker":"600808.SS","market":"SSE","exchange":"SSE","report_currency":"CNY","trade_currency":"CNY"},
+ {"id":"liuzhou","name":"Liuzhou Iron & Steel","name_cn":"柳州钢铁股份有限公司","ticker":"601003","yahoo_ticker":"601003.SS","market":"SSE","exchange":"SSE","report_currency":"CNY","trade_currency":"CNY"}
 ]
