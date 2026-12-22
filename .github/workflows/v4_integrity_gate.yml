@@ -5,8 +5,10 @@ on:
     paths:
       - 'scripts/audit_repository_integrity.py'
       - 'scripts/preview_v4_migration.py'
+      - 'scripts/observation_ledger.py'
       - 'tests/test_repository_integrity_audit.py'
       - 'tests/test_v4_migration_preview.py'
+      - 'tests/test_observation_ledger.py'
       - 'config/v4_target_companies.json'
       - '.github/workflows/v4_integrity_gate.yml'
 permissions:
@@ -23,7 +25,7 @@ jobs:
       - name: Install test runner
         run: python -m pip install pytest
       - name: Run isolated V4 tests
-        run: python -m pytest -q tests/test_repository_integrity_audit.py tests/test_v4_migration_preview.py
+        run: python -m pytest -q tests/test_repository_integrity_audit.py tests/test_v4_migration_preview.py tests/test_observation_ledger.py
       - name: Generate read-only audit artifacts
         run: |
           mkdir -p /tmp/v4-audit
