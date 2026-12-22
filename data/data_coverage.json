@@ -18,7 +18,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "arcelormittal",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "fcf",
         "nfd",
@@ -61,7 +61,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 5031,
+      "price_observation_count": 5033,
       "quarterly_actual_periods": [
         "2024Q4",
         "2025Q3",
@@ -101,7 +101,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "baosteel",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -155,7 +155,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -191,7 +191,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "valin",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -245,7 +245,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -289,7 +289,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "china_oriental",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -335,7 +335,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4931,
+      "price_observation_count": 4933,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -371,7 +371,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "anggang",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -425,7 +425,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -461,7 +461,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "shougang",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -515,7 +515,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -551,7 +551,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "nanjing",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -605,7 +605,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -641,7 +641,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "maanshan",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -695,7 +695,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -731,7 +731,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "citic_special",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -785,7 +785,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -821,7 +821,7 @@
       "annual_verified_coverage": 0,
       "annual_verified_years": [],
       "company": "hebei",
-      "fx_daily_observations": 60,
+      "fx_daily_observations": 1263,
       "missing_metrics": [
         "ebitda",
         "fcf",
@@ -875,7 +875,7 @@
         "2025",
         "2026"
       ],
-      "price_observation_count": 4862,
+      "price_observation_count": 4864,
       "quarterly_actual_periods": [],
       "quarterly_coverage": 0,
       "report_count": 0,
@@ -906,7 +906,7 @@
       "unreviewed_discovered_reports": 0
     }
   ],
-  "generated_at": "2026-12-18T03:48:08+00:00",
+  "generated_at": "2026-12-22T06:09:39+00:00",
   "notes": "Only published issuer/regulator records count, model reference data excluded.",
   "reference_model_excluded": true,
   "target_company_years": 200,
