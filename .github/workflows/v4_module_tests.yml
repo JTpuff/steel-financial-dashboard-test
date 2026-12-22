@@ -1,0 +1,52 @@
+name: V4 Module Regression
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finance-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - run: python -m pytest -vv tests/test_observation_store.py tests/test_v4_valuation.py tests/test_v4_financial_units.py tests/test_v4_periods.py tests/test_review_gate.py tests/test_table_review.py
+  pdf-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim
+      - run: python -m pip install pytest pypdf pdfplumber pymupdf pytesseract pillow reportlab
+      - run: python -m pytest -vv tests/test_pdf_candidate_extraction.py tests/test_pdf_tables_ocr.py tests/test_pdf_review_pipeline.py tests/test_repository_integrity_audit.py tests/test_v4_migration_preview.py
+  python-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install same OCR runtime as PDF tests
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install pytest pypdf pdfplumber pymupdf pytesseract pillow reportlab
+      - name: Run all Python tests and preserve diagnostics
+        run: |
+          set -o pipefail
+          python -m pytest -vv tests 2>&1 | tee python-regression.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-regression-log
+          path: python-regression.log
+  frontend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check app.js
+      - run: node tests/test_frontend.mjs

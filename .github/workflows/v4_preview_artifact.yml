@@ -1,0 +1,32 @@
+name: V4 Branch Preview Artifact
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static site files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          for path in ('index.html', 'app.js', 'styles.css', 'data/companies.json', 'data/dashboard.json'):
+              assert Path(path).is_file(), path
+          for path in Path('data').glob('*.json'):
+              json.loads(path.read_text(encoding='utf-8'))
+          PY
+          node --check app.js
+      - name: Package preview preserving relative JSON paths
+        run: |
+          mkdir -p preview
+          cp index.html app.js styles.css .nojekyll preview/
+          cp -r data preview/data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steel-v4-branch-preview
+          path: preview/
+          retention-days: 30

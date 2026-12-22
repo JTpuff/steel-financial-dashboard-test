@@ -1,0 +1,35 @@
+name: V4 Autonomous Continuation Queue
+# This schedules a durable work queue. It does NOT launch an AI agent by itself.
+# Scheduled workflows only run from the repository default branch.
+on:
+  schedule:
+    - cron: '17 1 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: v4-continuation-queue
+  cancel-in-progress: false
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Queue one continuation task only if none is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          existing=$(gh issue list --repo "$GH_REPO" --state open --limit 100 --json title,number --jq '[.[] | select(.title | startswith("[V4 CONTINUATION]"))] | length')
+          if [ "$existing" -gt 0 ]; then
+            echo "Existing V4 continuation task is open; no duplicate created."
+            exit 0
+          fi
+          gh issue create --repo "$GH_REPO" \
+            --title '[V4 CONTINUATION] Implement next verified backlog task' \
+            --body 'Read PR #1, docs/V4_DELIVERY_BACKLOG.md and .github/copilot-instructions.md. Select the next incomplete bounded engineering task. Preserve legacy data. Implement code, test, document actual evidence and remaining blockers. This issue is a queue item only: an eligible coding agent must be assigned or launched by an authorized automation. Never merge or deploy production automatically.'
+          echo 'Created one durable continuation issue; no AI session was launched.'
