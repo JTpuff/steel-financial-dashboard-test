@@ -1,0 +1,48 @@
+name: V4 Copilot Agent Dispatch
+# Assigns ONE queued V4 issue to Copilot after the queue workflow completes.
+# Does not merge PRs, modify production data, or deploy.
+on:
+  workflow_run:
+    workflows: ["V4 Autonomous Continuation Queue"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+concurrency:
+  group: v4-copilot-agent-dispatch
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Assign at most one unassigned continuation issue
+        env:
+          GH_TOKEN: ${{ secrets.GH_AW_AGENT_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo 'ERROR: GH_AW_AGENT_TOKEN secret is missing.' >&2
+            exit 1
+          fi
+          issue=$(gh issue list --repo "$GH_REPO" --state open --limit 100 --json number,title,assignees \
+            --jq '[.[] | select(.title | startswith("[V4 CONTINUATION]")) | select((.assignees | length) == 0)] | sort_by(.number) | .[0].number // empty')
+          if [ -z "$issue" ]; then
+            echo 'No unassigned open V4 continuation issue. Nothing to dispatch.'
+            exit 0
+          fi
+          echo "Dispatching V4 continuation issue #$issue"
+          # GitHub's documented Copilot issue-assignment REST API. Use the PAT,
+          # not the default GITHUB_TOKEN, so assignment triggers an agent session.
+          payload=$(jq -n --arg repo "$GH_REPO" '{assignees:["copilot-swe-agent[bot]"],agent_assignment:{target_repo:$repo,base_branch:"main",custom_instructions:"Implement one bounded V4 backlog item with real code and tests. Read PR #1 and the V4 backlog; preserve all historical financial data and PDFs. Never fabricate production data. Open a draft PR; never merge or deploy production.",custom_agent:""}}')
+          response=$(gh api --method POST -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "/repos/$GH_REPO/issues/$issue/assignees" --input - <<< "$payload")
+          if ! jq -e '[.assignees[]?.login] | any(. == "copilot-swe-agent[bot]" or . == "copilot")' <<< "$response" >/dev/null; then
+            echo "ERROR: GitHub did not confirm Copilot assignment on issue #$issue." >&2
+            exit 1
+          fi
+          echo "Copilot assignment confirmed for issue #$issue. Verify a coding-agent session/PR separately."
