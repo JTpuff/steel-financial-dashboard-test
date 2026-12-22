@@ -27,12 +27,12 @@
       "status": "no_new_data"
     },
     "fx_ecb": {
-      "changed_records": 0,
+      "changed_records": 2,
       "errors": [],
-      "last_attempt": "2026-12-22T06:50:57+00:00",
-      "pipeline_step_id": "14541d0bc0ba465c86eb9b05952570f6",
-      "processed": 1203,
-      "status": "no_new_data"
+      "last_attempt": "2026-12-22T08:30:56+00:00",
+      "last_successful_update": "2026-12-22T08:30:56+00:00",
+      "processed": 60,
+      "status": "updated"
     },
     "import_prices": {
       "changed_records": 0,

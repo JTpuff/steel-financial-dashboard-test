@@ -13892,6 +13892,28 @@
       "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A",
       "source_type": "official_ECB_EUR_cross_not_CFETS_parity",
       "usd_per_eur": 1.0711
+    },
+    {
+      "cny_per_eur": 7.1757,
+      "cny_per_hkd": 0.8555945056517386,
+      "cny_per_usd": 6.703755605381166,
+      "date": "2026-12-18",
+      "hkd_per_eur": 8.3868,
+      "retrieved_at": "2026-12-22T08:30:56+00:00",
+      "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A",
+      "source_type": "official_ECB_EUR_cross_not_CFETS_parity",
+      "usd_per_eur": 1.0704
+    },
+    {
+      "cny_per_eur": 7.1782,
+      "cny_per_hkd": 0.8561784351145039,
+      "cny_per_usd": 6.7042121976277205,
+      "date": "2026-12-21",
+      "hkd_per_eur": 8.384,
+      "retrieved_at": "2026-12-22T08:30:56+00:00",
+      "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A",
+      "source_type": "official_ECB_EUR_cross_not_CFETS_parity",
+      "usd_per_eur": 1.0707
     }
   ],
   "schema_version": "4.0"
