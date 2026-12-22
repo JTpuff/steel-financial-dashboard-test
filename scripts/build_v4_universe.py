@@ -1,7 +1,4 @@
-"""Generate V4-specific dashboard data without modifying legacy datasets.
-
-This is a scoped migration artifact, not evidence of verified financial coverage.
-"""
+"""Generate isolated V4 issuer and coverage artifacts without modifying legacy data."""
 import argparse
 import json
 import os
@@ -19,16 +16,17 @@ def payload(root=ROOT):
     observations_path = root / 'data' / 'v4_verified_observations.json'
     observations = []
     if observations_path.exists():
-        data = json.loads(observations_path.read_text(encoding='utf-8'))
-        if not isinstance(data, list):
+        observations = json.loads(observations_path.read_text(encoding='utf-8'))
+        if not isinstance(observations, list):
             raise ValueError('Verified observations must be a JSON array')
-        observations = data
     companies = universe['companies']
     matrix = build(companies, observations)
     return {'schema_version': 1, 'target_years': [2006, 2025],
             'companies': companies, 'legacy_issuers_preserved': universe['archived_legacy_issuers'],
-            'coverage': matrix, 'verified_company_years': sum(r['status'] == 'verified' for r in matrix),
-            'warning': 'Coverage is a status scaffold; missing facts are not fabricated.'}
+            'coverage': matrix,
+            'company_years_with_verified_observations': sum(r['verified_observation_count'] > 0 for r in matrix),
+            'complete_verified_company_years': sum(r['complete_financial_statements_verified'] for r in matrix),
+            'warning': 'One verified observation does not establish complete verified financial statements.'}
 
 
 def write_atomic(destination, value):
