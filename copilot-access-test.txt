@@ -1,0 +1,5 @@
+GitHub MCP write access verification
+Repository: JTpuff/steel-financial-dashboard-test
+Branch: copilot-access-check-20261222
+Date: 2026-12-22
+This is a temporary test file; no production code was changed.
