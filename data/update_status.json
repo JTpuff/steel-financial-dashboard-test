@@ -53,8 +53,7 @@
     "reports": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T06:51:54+00:00",
-      "pipeline_step_id": "acf9c480ea31443f972c5837524f6ea8",
+      "last_attempt": "2026-12-22T06:52:28+00:00",
       "processed": 2,
       "status": "no_new_data"
     },
@@ -69,16 +68,14 @@
     "sec_reports": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T06:51:54+00:00",
-      "pipeline_step_id": "9791430635a743cc80008865a9252282",
+      "last_attempt": "2026-12-22T06:52:28+00:00",
       "processed": 21,
       "status": "no_new_data"
     },
     "validation": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T06:51:55+00:00",
-      "pipeline_step_id": "6b2cd459109a42c59c0ee687af17fc38",
+      "last_attempt": "2026-12-22T06:52:29+00:00",
       "processed": 168,
       "status": "no_new_data"
     }
