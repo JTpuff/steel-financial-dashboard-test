@@ -4,6 +4,7 @@ on:
     paths:
       - 'v4.html'
       - 'v4.js'
+      - 'tests/test_v4_ui.mjs'
       - 'config/v4_target_companies.json'
       - '.github/workflows/v4_ui_smoke.yml'
   workflow_dispatch:
@@ -15,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --check v4.js
+      - run: node tests/test_v4_ui.mjs
       - name: Verify issuer controls and exact tickers
         run: |
           python - <<'PY'
