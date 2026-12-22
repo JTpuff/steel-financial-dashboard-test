@@ -70,5 +70,9 @@ def report_attempt(task, processed, changed, errors):
         'errors':errors[:40], 'status':'partial_error' if errors else ('updated' if changed else 'no_new_data')
     }
     if changed:states['tasks'][task]['last_successful_update']=utcnow()
+    # A per-step run id disambiguates multiple attempts within the same second.
+    # Omitted for the older standalone workflows to preserve their status schema.
+    if os.environ.get('PIPELINE_STEP_ID'):
+        states['tasks'][task]['pipeline_step_id'] = os.environ['PIPELINE_STEP_ID']
     save('update_status.json', states)
     return not errors

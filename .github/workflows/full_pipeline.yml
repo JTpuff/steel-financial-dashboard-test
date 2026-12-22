@@ -1,0 +1,107 @@
+name: Full Pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full runs all source adapters; validation_only checks existing data without network calls'
+        required: true
+        type: choice
+        options:
+          - full
+          - validation_only
+        default: full
+      start_year:
+        description: 'CNINFO first fiscal year (2006–2025)'
+        required: false
+        default: '2006'
+        type: string
+      end_year:
+        description: 'CNINFO last fiscal year (2006–2025)'
+        required: false
+        default: '2025'
+        type: string
+      max_documents:
+        description: 'Maximum unreviewed CNINFO PDFs to archive, 1–10; default 2'
+        required: false
+        default: '2'
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: dashboard-data-writes
+  cancel-in-progress: false
+jobs:
+  full-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies once
+        run: python -m pip install -r requirements.txt
+      - name: Execute entire pipeline; report all adapter errors
+        id: execute
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          MODE: ${{ inputs.mode }}
+          START_YEAR: ${{ inputs.start_year }}
+          END_YEAR: ${{ inputs.end_year }}
+          MAX_DOCUMENTS: ${{ inputs.max_documents }}
+        run: |
+          python scripts/run_full_pipeline.py --mode "$MODE" \
+            --start-year "$START_YEAR" --end-year "$END_YEAR" \
+            --max-documents "$MAX_DOCUMENTS"
+      - name: Publish consolidated report and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-pipeline-diagnostics
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            PIPELINE_REPORT.md
+            PIPELINE_RESULT.json
+            DATA_COVERAGE_REPORT.md
+            data/update_status.json
+            data/data_coverage.json
+            logs/*.log
+      - name: Commit valid data and report in one transaction (including partial source failures)
+        if: always()
+        run: |
+          # A failed provider is not grounds for discarding valid partial results.
+          # But NEVER publish data if baseline/final validation or regressions failed.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('PIPELINE_RESULT.json')
+          assert p.exists(), 'No pipeline result: commit blocked'
+          summary = json.loads(p.read_text())
+          assert summary.get('safe_to_commit') is True, 'Validation failed: commit blocked'
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/ DATA_COVERAGE_REPORT.md PIPELINE_REPORT.md PIPELINE_RESULT.json
+          if [ -d reports ]; then
+            find reports -type f -name '*.pdf' -print0 | xargs -0 -r git add --
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: batch source updates and pipeline report'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Surface source failures without hiding artifacts
+        if: always()
+        env:
+          STEP_OUTCOME: ${{ steps.execute.outcome }}
+        run: |
+          if [ "$STEP_OUTCOME" != 'success' ]; then
+            echo 'Full Pipeline did not pass. Download full-pipeline-diagnostics for details.' >&2
+            exit 1
+          fi
+          echo 'Pipeline completed; examine changed counts and verification coverage in PIPELINE_REPORT.md.'
