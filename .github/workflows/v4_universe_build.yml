@@ -1,0 +1,42 @@
+name: V4 Universe and Coverage Build
+on:
+  pull_request:
+    paths:
+      - 'scripts/build_v4_universe.py'
+      - 'scripts/v4_coverage.py'
+      - 'scripts/preview_v4_migration.py'
+      - 'config/v4_target_companies.json'
+      - 'tests/test_build_v4_universe.py'
+      - '.github/workflows/v4_universe_build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_build_v4_universe.py tests/test_v4_coverage.py tests/test_v4_migration_preview.py
+      - name: Build V4 data without touching legacy datasets
+        run: |
+          mkdir -p build
+          python -m scripts.build_v4_universe --output build/v4_universe.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          obj=json.loads(Path('build/v4_universe.json').read_text())
+          assert len(obj['companies']) == 10
+          assert len(obj['coverage']) == 200
+          print('V4 issuer slots:', len(obj['companies']))
+          print('V4 annual slots:', len(obj['coverage']))
+          print('Verified issuer-years:', obj['verified_company_years'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-universe-and-coverage
+          path: build/v4_universe.json
+          retention-days: 30
