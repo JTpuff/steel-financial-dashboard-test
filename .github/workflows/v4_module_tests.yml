@@ -7,20 +7,24 @@ permissions:
 jobs:
   v4-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install OCR engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim
       - name: Install dependencies
         run: |
           python -m pip install -r requirements.txt
-          python -m pip install pytest pypdf
+          python -m pip install pytest pypdf pdfplumber pymupdf pytesseract pillow reportlab
       - name: Compile Python modules
         run: python -m compileall -q financial_models scripts
-      - name: Run isolated V4 tests
-        run: python -m pytest -q tests/test_repository_integrity_audit.py tests/test_v4_migration_preview.py tests/test_observation_store.py tests/test_v4_valuation.py tests/test_pdf_candidate_extraction.py
+      - name: Run V4 PDF and financial tests
+        run: python -m pytest -q tests/test_repository_integrity_audit.py tests/test_v4_migration_preview.py tests/test_observation_store.py tests/test_v4_valuation.py tests/test_pdf_candidate_extraction.py tests/test_pdf_tables_ocr.py
       - name: Run full Python regression suite
         run: python -m pytest -q tests
       - name: Frontend syntax and regression
