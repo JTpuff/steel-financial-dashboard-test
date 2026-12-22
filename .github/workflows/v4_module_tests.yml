@@ -5,40 +5,33 @@ on:
 permissions:
   contents: read
 jobs:
-  v4-tests:
+  finance-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install OCR engine
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim
-      - name: Install dependencies
-        run: |
-          python -m pip install -r requirements.txt
-          python -m pip install pytest pypdf pdfplumber pymupdf pytesseract pillow reportlab
-      - name: Compile Python modules
-        run: python -m compileall -q financial_models scripts
-      - name: Run V4 module tests
-        run: |
-          set -o pipefail
-          python -m pytest -vv tests/test_repository_integrity_audit.py tests/test_v4_migration_preview.py tests/test_observation_store.py tests/test_v4_valuation.py tests/test_pdf_candidate_extraction.py tests/test_pdf_tables_ocr.py tests/test_table_review.py tests/test_pdf_review_pipeline.py tests/test_review_gate.py 2>&1 | tee v4-test-results.log
-      - name: Run full Python regression suite
-        run: |
-          set -o pipefail
-          python -m pytest -q tests 2>&1 | tee full-test-results.log
-      - name: Frontend syntax and regression
-        run: |
-          node --check app.js
-          node tests/test_frontend.mjs
-      - name: Upload test logs even on failure
-        if: always()
-        uses: actions/upload-artifact@v4
+      - run: python -m pip install pytest
+      - run: python -m pytest -vv tests/test_observation_store.py tests/test_v4_valuation.py tests/test_v4_financial_units.py tests/test_v4_periods.py tests/test_review_gate.py tests/test_table_review.py
+  pdf-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          name: v4-test-diagnostics
-          path: '*test-results.log'
-          if-no-files-found: warn
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim
+      - run: python -m pip install pytest pypdf pdfplumber pymupdf pytesseract pillow reportlab
+      - run: python -m pytest -vv tests/test_pdf_candidate_extraction.py tests/test_pdf_tables_ocr.py tests/test_pdf_review_pipeline.py tests/test_repository_integrity_audit.py tests/test_v4_migration_preview.py
+  regression-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install pytest pypdf pdfplumber pymupdf pytesseract pillow reportlab
+      - run: python -m pytest -q tests
+      - run: node --check app.js && node tests/test_frontend.mjs
