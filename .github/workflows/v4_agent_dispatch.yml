@@ -1,5 +1,5 @@
 name: V4 Copilot Agent Dispatch
-# Assign one queued issue to Copilot. Never auto-merge or deploy.
+# Launch at most one cloud-agent task; never merge or deploy automatically.
 on:
   workflow_run:
     workflows: ["V4 Autonomous Continuation Queue"]
@@ -17,49 +17,58 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Assign at most one unassigned continuation issue
+      - name: Launch one bounded Copilot cloud-agent task
         env:
           GH_TOKEN: ${{ secrets.GH_AW_AGENT_TOKEN }}
+          READ_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
           if [ -z "${GH_TOKEN:-}" ]; then
-            echo '::error::GH_AW_AGENT_TOKEN is missing. Configure the Actions repository secret.'
+            echo '::error::GH_AW_AGENT_TOKEN is missing.'
             exit 1
           fi
-          # Use the repository-scoped built-in token for read-only queue discovery.
-          issue=$(GH_TOKEN='${{ github.token }}' gh issue list --repo "$GH_REPO" --state open --limit 100 --json number,title,assignees \
+          issue=$(GH_TOKEN="$READ_TOKEN" gh issue list --repo "$GH_REPO" --state open --limit 100 --json number,title,assignees \
             --jq '[.[] | select(.title | startswith("[V4 CONTINUATION]")) | select((.assignees | length) == 0)] | sort_by(.number) | .[0].number // empty')
           if [ -z "$issue" ]; then
-            echo 'No unassigned open V4 continuation issue.'
+            echo 'No unassigned continuation issue; no task launched.'
             exit 0
           fi
-          echo "Dispatching V4 continuation issue #$issue"
-          payload=$(jq -n --arg repo "$GH_REPO" '{assignees:["copilot-swe-agent[bot]"],agent_assignment:{target_repo:$repo,base_branch:"main",custom_instructions:"Implement one bounded V4 backlog task with real code and tests. Preserve all historical financial data and PDFs. Never fabricate data. Open a draft PR; do not merge or deploy production.",custom_agent:""}}')
-          # Record only GitHub's API response and status; never print the PAT or request headers.
-          response_file=$(mktemp)
-          trap 'rm -f "$response_file"' EXIT
-          status=$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
-            --request POST \
-            --header 'Accept: application/vnd.github+json' \
-            --header 'X-GitHub-Api-Version: 2022-11-28' \
-            --header "Authorization: Bearer $GH_TOKEN" \
-            --data "$payload" \
-            "https://<scrubbed-url-domain>/repos/$GH_REPO/issues/$issue/assignees")
-          if [ "$status" != '200' ] && [ "$status" != '201' ]; then
-            message=$(jq -r '.message // "No API error message returned"' "$response_file" 2>/dev/null || echo 'Unparseable API error')
-            echo "::error::Copilot assignment failed: HTTP $status; GitHub message: $message"
-            case "$status" in
-              401) echo 'Check whether the PAT is valid and unexpired.' ;;
-              403) echo 'Check fine-grained PAT access, account Copilot entitlement, and repository policy.' ;;
-              404) echo 'Check repository selection and token access to this repository.' ;;
-              422) echo 'Check Copilot assignment availability and API payload validation.' ;;
-            esac
+          tasks=$(mktemp)
+          response=$(mktemp)
+          trap 'rm -f "$tasks" "$response"' EXIT
+          api="https://<scrubbed-url-domain>/agents/repos/$GH_REPO/tasks"
+          code=$(curl --silent --show-error --output "$tasks" --write-out '%{http_code}' \
+            -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' \
+            -H "Authorization: Bearer $GH_TOKEN" "$api")
+          if [ "$code" != 200 ]; then
+            echo "::error::Cannot list agent tasks (HTTP $code); dispatch aborted."
+            jq -r '.message // empty' "$tasks" 2>/dev/null || true
             exit 1
           fi
-          if ! jq -e '[.assignees[]?.login] | any(. == "copilot-swe-agent[bot]" or . == "copilot")' "$response_file" >/dev/null; then
-            echo '::error::API succeeded but response did not confirm Copilot as assignee.'
+          # The API documents `state`, not just `status`. Unknown response shapes fail closed.
+          # Idle and waiting_for_user are not terminal: avoid concurrent tasks.
+          if ! jq -e 'def done: (.state // .status // "") | IN("completed", "failed", "cancelled", "canceled", "timed_out"); if type == "array" then all(.[]; done) elif (.tasks | type) == "array" then all(.tasks[]; done) else false end' "$tasks" >/dev/null; then
+            echo 'An agent task may still be active, or response format is unknown; no new task launched.'
+            exit 0
+          fi
+          prompt="Continue Steel Financial Dashboard V4.0, GitHub issue #$issue. Read PR #1 and docs/V4_DELIVERY_BACKLOG.md and .github/copilot-instructions.md from the V4 development branch. Implement exactly one highest-priority unfinished code task, run tests, fix failures, preserve historical data and original PDFs, and include provenance. Create a draft PR with test evidence. Do not fabricate financial data, merge, change production settings, or deploy."
+          payload=$(jq -n --arg prompt "$prompt" '{prompt:$prompt,base_ref:"main",create_pull_request:true}')
+          code=$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            -X POST -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' \
+            -H "Authorization: Bearer $GH_TOKEN" -d "$payload" "$api")
+          if [ "$code" != 200 ] && [ "$code" != 201 ] && [ "$code" != 202 ]; then
+            echo "::error::Cloud agent task creation failed (HTTP $code)."
+            jq -r '.message // empty' "$response" 2>/dev/null || true
             exit 1
           fi
-          echo "Copilot assignment confirmed for issue #$issue. A separate agent session/PR must still be verified."
+          if ! jq -e '(.id // .task_id // .task.id) != null' "$response" >/dev/null; then
+            echo '::error::Task creation response did not confirm a task ID.'
+            exit 1
+          fi
+          task_id=$(jq -r '.id // .task_id // .task.id' "$response")
+          echo "Created Copilot cloud-agent task $task_id for issue #$issue."
+          # Dispatch is not delivery. Keep the issue open for follow-up and audit.
+          # A future completion-aware queue will move dispatched issues to verified state.
+          GH_TOKEN="$GH_TOKEN" gh issue comment "$issue" --repo "$GH_REPO" --body "Automated Copilot cloud-agent task created: $task_id. Awaiting draft PR and test evidence; NOT completed."
