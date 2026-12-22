@@ -1,0 +1,39 @@
+name: V4 Legacy Regression Diagnosis
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  legacy-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        group:
+          - data
+          - sources
+          - pipeline
+    name: legacy-${{ matrix.group }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install pytest pypdf pdfplumber pymupdf pytesseract pillow reportlab
+      - name: Run isolated legacy group
+        shell: bash
+        run: |
+          set -o pipefail
+          case '${{ matrix.group }}' in
+            data) tests='tests/test_currency_conversion.py tests/test_data_extraction.py tests/test_financial_calculations.py tests/test_segments.py tests/test_model_ground_truth.py' ;;
+            sources) tests='tests/test_official_sources.py tests/test_live_source_fallbacks.py tests/test_reports.py tests/test_cninfo_pipeline.py' ;;
+            pipeline) tests='tests/test_full_pipeline.py tests/test_local_annual_statements.py tests/test_provenance_pipeline.py tests/test_workflow_health.py' ;;
+          esac
+          python -m pytest -vv $tests 2>&1 | tee legacy-${{ matrix.group }}.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-${{ matrix.group }}-log
+          path: legacy-${{ matrix.group }}.log
