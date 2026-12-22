@@ -3,13 +3,13 @@
 No interpolation, proxy tickers, price revisions or unlabelled corporate-action
 adjustments. Network access may still fail; in that case retain prior observations.
 """
-import csv, io, logging, math, sys, time
+import csv, io, json, logging, math, sys, time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 import requests
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from common import load, save, setup_logging, report_attempt
+from common import ROOT, load, save, setup_logging, report_attempt
 from import_prices import run as import_offline
 
 def get_chart(session, ticker):
@@ -132,7 +132,11 @@ def run():
     setup_logging('prices');src=load('prices.json',{'records':[],'shares_outstanding':[]});errors=[];processed=0;added=0
     records={(r['company'],r['date']):r for r in src.get('records',[])}
     session=requests.Session()
-    for company in load('companies.json',[]):
+    legacy = {c['id']: c for c in load('companies.json', [])}
+    target = json.loads((ROOT / 'config' / 'v4_target_companies.json').read_text(encoding='utf-8'))
+    universe = [{**legacy.get(c['id'], {}), **c} for c in target]
+    universe_ids = {c['id'] for c in universe}
+    for company in universe:
         try:
             rows=get_prices_with_fallback(session,company);processed+=1
             if not rows:raise ValueError('Price source empty')

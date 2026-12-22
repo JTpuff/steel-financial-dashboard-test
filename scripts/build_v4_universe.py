@@ -2,8 +2,11 @@
 import argparse
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.preview_v4_migration import preview
 from scripts.v4_coverage import build
 

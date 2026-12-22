@@ -14,12 +14,16 @@ def table_candidates(pdf_path, max_pages=500):
     results = []
     with pdfplumber.open(str(pdf_path)) as pdf:
         for index, page in enumerate(pdf.pages[:max_pages], start=1):
-            for table_index, table in enumerate(page.extract_tables() or [], start=1):
+            tables = page.find_tables() if hasattr(page, 'find_tables') else []
+            extracted = page.extract_tables() or []
+            for table_index, table in enumerate(extracted, start=1):
                 if not table:
                     continue
+                bbox = list(tables[table_index - 1].bbox) if table_index <= len(tables) else None
                 results.append({'page': index, 'table_index': table_index,
                                 'cells': [[cell if cell is not None else None for cell in row]
                                           for row in table],
+                                'bbox': bbox,
                                 'verification_status': 'candidate',
                                 'review_required': True,
                                 'extraction_method': 'pdfplumber'})

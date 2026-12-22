@@ -6,6 +6,7 @@ No earnings numbers are inferred from URLs, titles or scraped search snippets.
 """
 from __future__ import annotations
 import argparse
+import json
 import logging
 import re
 import sys
@@ -15,7 +16,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import load, save, setup_logging, report_attempt, utcnow
+from common import ROOT, load, save, setup_logging, report_attempt, utcnow
 
 ENDPOINT = 'https://www.cninfo.com.cn/new/hisAnnouncement/query'
 SEARCH = 'https://www.cninfo.com.cn/new/information/topSearch/query'
@@ -159,7 +160,13 @@ def run(session=None, start_year=2006, end_year=2025):
     if not (2006 <= start_year <= end_year <= 2025):
         raise ValueError('supported annual periods are 2006–2025')
     client = session or requests.Session()
-    companies = [c for c in load('companies.json') if c.get('market') in ('SSE', 'SZSE')]
+    # Discover only the requested target universe. The legacy universe remains
+    # in data/companies.json and is never deleted or replaced by this job.
+    target = json.loads((ROOT / 'config' / 'v4_target_companies.json').read_text(encoding='utf-8'))
+    target_by_id = {c['id']: c for c in target}
+    legacy = {c['id']: c for c in load('companies.json')}
+    companies = [{**legacy.get(c['id'], {}), **c}
+                 for c in target if c.get('market') in ('SSE', 'SZSE')]
     data = load('discovered_reports.json', {'schema_version': '4.0', 'records': []})
     existing = {(r.get('company'), r.get('source_url')): r for r in data['records']}
     errors, processed, added = [], 0, 0

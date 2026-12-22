@@ -6,6 +6,7 @@ CNINFO links previously retrieved in data/discovered_reports.json.
 """
 import argparse
 import hashlib
+import json
 import logging
 import sys
 from pathlib import Path
@@ -55,7 +56,8 @@ def run(company=None, year=None, maximum=4, session=None):
     setup_logging('cninfo_archive')
     if maximum < 1 or maximum > 30:
         raise ValueError('maximum must be between 1 and 30')
-    known = {c['id'] for c in load('companies.json', []) if c.get('market') in ('SSE', 'SZSE')}
+    target = json.loads((ROOT / 'config' / 'v4_target_companies.json').read_text(encoding='utf-8'))
+    known = {c['id'] for c in target if c.get('market') in ('SSE', 'SZSE')}
     if company and company not in known:
         raise ValueError('unknown SSE/SZSE company ID')
     if year and not 2006 <= year <= 2025:
