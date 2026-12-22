@@ -1,9 +1,7 @@
-"""Append-only financial observations with explicit provenance and review state.
-
-This module does not promote extracted candidates to verified facts automatically.
-"""
+"""Append-only financial observations with explicit provenance and review state."""
 import hashlib
 import json
+import math
 import os
 import tempfile
 from datetime import datetime, timezone
@@ -25,8 +23,8 @@ def validate(row):
         raise ValueError('Missing required fields: ' + ', '.join(missing))
     if row['verification_status'] not in ALLOWED:
         raise ValueError('Unknown verification status')
-    if isinstance(row['value'], bool) or not isinstance(row['value'], (int, float)):
-        raise ValueError('Observation value must be numeric')
+    if isinstance(row['value'], bool) or not isinstance(row['value'], (int, float)) or not math.isfinite(row['value']):
+        raise ValueError('Observation value must be a finite number')
     if row['verification_status'] == 'verified' and not all(row.get(k) for k in ('reviewer', 'reviewed_at', 'source_page')):
         raise ValueError('Verified facts require reviewer, review time and source page')
 
