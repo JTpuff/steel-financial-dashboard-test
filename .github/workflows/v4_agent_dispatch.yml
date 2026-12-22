@@ -1,6 +1,5 @@
 name: V4 Copilot Agent Dispatch
-# Assigns ONE queued V4 issue to Copilot after the queue workflow completes.
-# Does not merge PRs, modify production data, or deploy.
+# Assign one queued issue to Copilot. Never auto-merge or deploy.
 on:
   workflow_run:
     workflows: ["V4 Autonomous Continuation Queue"]
@@ -26,23 +25,41 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${GH_TOKEN:-}" ]; then
-            echo 'ERROR: GH_AW_AGENT_TOKEN secret is missing.' >&2
+            echo '::error::GH_AW_AGENT_TOKEN is missing. Configure the Actions repository secret.'
             exit 1
           fi
-          issue=$(gh issue list --repo "$GH_REPO" --state open --limit 100 --json number,title,assignees \
+          # Use the repository-scoped built-in token for read-only queue discovery.
+          issue=$(GH_TOKEN='${{ github.token }}' gh issue list --repo "$GH_REPO" --state open --limit 100 --json number,title,assignees \
             --jq '[.[] | select(.title | startswith("[V4 CONTINUATION]")) | select((.assignees | length) == 0)] | sort_by(.number) | .[0].number // empty')
           if [ -z "$issue" ]; then
-            echo 'No unassigned open V4 continuation issue. Nothing to dispatch.'
+            echo 'No unassigned open V4 continuation issue.'
             exit 0
           fi
           echo "Dispatching V4 continuation issue #$issue"
-          # GitHub's documented Copilot issue-assignment REST API. Use the PAT,
-          # not the default GITHUB_TOKEN, so assignment triggers an agent session.
-          payload=$(jq -n --arg repo "$GH_REPO" '{assignees:["copilot-swe-agent[bot]"],agent_assignment:{target_repo:$repo,base_branch:"main",custom_instructions:"Implement one bounded V4 backlog item with real code and tests. Read PR #1 and the V4 backlog; preserve all historical financial data and PDFs. Never fabricate production data. Open a draft PR; never merge or deploy production.",custom_agent:""}}')
-          response=$(gh api --method POST -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' \
-            "/repos/$GH_REPO/issues/$issue/assignees" --input - <<< "$payload")
-          if ! jq -e '[.assignees[]?.login] | any(. == "copilot-swe-agent[bot]" or . == "copilot")' <<< "$response" >/dev/null; then
-            echo "ERROR: GitHub did not confirm Copilot assignment on issue #$issue." >&2
+          payload=$(jq -n --arg repo "$GH_REPO" '{assignees:["copilot-swe-agent[bot]"],agent_assignment:{target_repo:$repo,base_branch:"main",custom_instructions:"Implement one bounded V4 backlog task with real code and tests. Preserve all historical financial data and PDFs. Never fabricate data. Open a draft PR; do not merge or deploy production.",custom_agent:""}}')
+          # Record only GitHub's API response and status; never print the PAT or request headers.
+          response_file=$(mktemp)
+          trap 'rm -f "$response_file"' EXIT
+          status=$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
+            --request POST \
+            --header 'Accept: application/vnd.github+json' \
+            --header 'X-GitHub-Api-Version: 2022-11-28' \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --data "$payload" \
+            "https://<scrubbed-url-domain>/repos/$GH_REPO/issues/$issue/assignees")
+          if [ "$status" != '200' ] && [ "$status" != '201' ]; then
+            message=$(jq -r '.message // "No API error message returned"' "$response_file" 2>/dev/null || echo 'Unparseable API error')
+            echo "::error::Copilot assignment failed: HTTP $status; GitHub message: $message"
+            case "$status" in
+              401) echo 'Check whether the PAT is valid and unexpired.' ;;
+              403) echo 'Check fine-grained PAT access, account Copilot entitlement, and repository policy.' ;;
+              404) echo 'Check repository selection and token access to this repository.' ;;
+              422) echo 'Check Copilot assignment availability and API payload validation.' ;;
+            esac
             exit 1
           fi
-          echo "Copilot assignment confirmed for issue #$issue. Verify a coding-agent session/PR separately."
+          if ! jq -e '[.assignees[]?.login] | any(. == "copilot-swe-agent[bot]" or . == "copilot")' "$response_file" >/dev/null; then
+            echo '::error::API succeeded but response did not confirm Copilot as assignee.'
+            exit 1
+          fi
+          echo "Copilot assignment confirmed for issue #$issue. A separate agent session/PR must still be verified."
