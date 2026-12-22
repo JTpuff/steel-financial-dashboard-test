@@ -1,61 +1,84 @@
 {
   "tasks": {
-    "financials": {
-      "changed_records": 4,
+    "cninfo_annual": {
+      "changed_records": 163,
       "errors": [],
-      "last_attempt": "2026-12-21T04:57:44+00:00",
-      "last_successful_update": "2026-12-21T04:57:44+00:00",
-      "processed": 90,
+      "last_attempt": "2026-12-22T06:51:50+00:00",
+      "last_successful_update": "2026-12-22T06:51:50+00:00",
+      "pipeline_step_id": "72bafcaa0c414aa5a5483f936a017753",
+      "processed": 424,
       "status": "updated"
+    },
+    "cninfo_archive": {
+      "changed_records": 2,
+      "errors": [],
+      "last_attempt": "2026-12-22T06:51:54+00:00",
+      "last_successful_update": "2026-12-22T06:51:54+00:00",
+      "pipeline_step_id": "5d8003b8b25b4d2eb31d8f1a27c1df1d",
+      "processed": 2,
+      "status": "updated"
+    },
+    "financials": {
+      "changed_records": 0,
+      "errors": [],
+      "last_attempt": "2026-12-22T06:50:57+00:00",
+      "pipeline_step_id": "4038a7f21f25482ba17ca497da1202ed",
+      "processed": 90,
+      "status": "no_new_data"
     },
     "fx_ecb": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T06:09:39+00:00",
+      "last_attempt": "2026-12-22T06:50:57+00:00",
+      "pipeline_step_id": "14541d0bc0ba465c86eb9b05952570f6",
       "processed": 1203,
       "status": "no_new_data"
     },
     "import_prices": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T03:00:54+00:00",
+      "last_attempt": "2026-12-22T06:50:51+00:00",
+      "pipeline_step_id": "d204f7ca6fae4c5b996d272220fe936c",
       "processed": 0,
       "status": "no_new_data"
     },
     "prices": {
-      "changed_records": 10,
+      "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T03:00:58+00:00",
-      "last_successful_update": "2026-12-22T03:00:58+00:00",
+      "last_attempt": "2026-12-22T06:50:55+00:00",
+      "pipeline_step_id": "d204f7ca6fae4c5b996d272220fe936c",
       "processed": 10,
-      "status": "updated"
+      "status": "no_new_data"
     },
     "reports": {
-      "changed_records": 2,
+      "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-18T03:41:27+00:00",
-      "last_successful_update": "2026-12-18T03:41:27+00:00",
+      "last_attempt": "2026-12-22T06:51:54+00:00",
+      "pipeline_step_id": "acf9c480ea31443f972c5837524f6ea8",
       "processed": 2,
-      "status": "updated"
+      "status": "no_new_data"
     },
     "sec_financials": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T06:09:07+00:00",
+      "last_attempt": "2026-12-22T06:50:57+00:00",
+      "pipeline_step_id": "c0e2fbb59ef742fcbdc26847c2af4beb",
       "processed": 54,
       "status": "no_new_data"
     },
     "sec_reports": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T06:09:07+00:00",
+      "last_attempt": "2026-12-22T06:51:54+00:00",
+      "pipeline_step_id": "9791430635a743cc80008865a9252282",
       "processed": 21,
       "status": "no_new_data"
     },
     "validation": {
       "changed_records": 0,
       "errors": [],
-      "last_attempt": "2026-12-22T06:09:39+00:00",
+      "last_attempt": "2026-12-22T06:51:55+00:00",
+      "pipeline_step_id": "6b2cd459109a42c59c0ee687af17fc38",
       "processed": 168,
       "status": "no_new_data"
     }

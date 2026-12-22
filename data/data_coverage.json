@@ -183,7 +183,7 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 21
     },
     {
       "annual_actual_years": [],
@@ -273,7 +273,7 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 20
     },
     {
       "annual_actual_years": [
@@ -453,7 +453,7 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 20
     },
     {
       "annual_actual_years": [],
@@ -543,7 +543,7 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 21
     },
     {
       "annual_actual_years": [],
@@ -633,7 +633,7 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 20
     },
     {
       "annual_actual_years": [],
@@ -723,7 +723,7 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 20
     },
     {
       "annual_actual_years": [],
@@ -813,7 +813,7 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 21
     },
     {
       "annual_actual_years": [],
@@ -903,10 +903,10 @@
         "2024",
         "2025"
       ],
-      "unreviewed_discovered_reports": 0
+      "unreviewed_discovered_reports": 20
     }
   ],
-  "generated_at": "2026-12-22T06:09:39+00:00",
+  "generated_at": "2026-12-22T06:51:55+00:00",
   "notes": "Only published issuer/regulator records count, model reference data excluded.",
   "reference_model_excluded": true,
   "target_company_years": 200,

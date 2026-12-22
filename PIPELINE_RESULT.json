@@ -1,0 +1,171 @@
+{
+  "started_at": "2026-12-22T06:50:50+00:00",
+  "completed_at": "2026-12-22T06:51:56+00:00",
+  "mode": "full",
+  "steps": [
+    {
+      "name": "Baseline data validation",
+      "source_task": "validation",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 168,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "Daily prices",
+      "source_task": "prices",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 10,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "ECB EUR-cross FX",
+      "source_task": "fx_ecb",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 1203,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "Local financial CSV",
+      "source_task": "financials",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 90,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "SEC financial companyfacts",
+      "source_task": "sec_financials",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 54,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "CNINFO annual discovery",
+      "source_task": "cninfo_annual",
+      "outcome": "passed",
+      "exit_code": 0,
+      "processed": 424,
+      "changed_records": 163,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "CNINFO PDF review archive",
+      "source_task": "cninfo_archive",
+      "outcome": "passed",
+      "exit_code": 0,
+      "processed": 2,
+      "changed_records": 2,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "SEC annual filing index",
+      "source_task": "sec_reports",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 21,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "Issuer report PDF archive",
+      "source_task": "reports",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 2,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "Final data coverage/validation",
+      "source_task": "validation",
+      "outcome": "no_new_data",
+      "exit_code": 0,
+      "processed": 168,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "Python compilation",
+      "source_task": null,
+      "outcome": "passed",
+      "exit_code": 0,
+      "processed": 0,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "Python regression suite",
+      "source_task": null,
+      "outcome": "passed",
+      "exit_code": 0,
+      "processed": 0,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "JavaScript syntax",
+      "source_task": null,
+      "outcome": "passed",
+      "exit_code": 0,
+      "processed": 0,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    },
+    {
+      "name": "Frontend regression suite",
+      "source_task": null,
+      "outcome": "passed",
+      "exit_code": 0,
+      "processed": 0,
+      "changed_records": 0,
+      "errors": [],
+      "output_tail": []
+    }
+  ],
+  "before": {
+    "price_observations": 48878,
+    "financial_records": 168,
+    "issuer_pdfs": 2,
+    "cninfo_discovered_links": 0,
+    "cninfo_unreviewed_pdfs": 0,
+    "actual_company_years": 16,
+    "verified_company_years": 0,
+    "target_company_years": 200,
+    "validation_errors": 0
+  },
+  "after": {
+    "price_observations": 48878,
+    "financial_records": 168,
+    "issuer_pdfs": 2,
+    "cninfo_discovered_links": 163,
+    "cninfo_unreviewed_pdfs": 2,
+    "actual_company_years": 16,
+    "verified_company_years": 0,
+    "target_company_years": 200,
+    "validation_errors": 0
+  },
+  "safe_to_commit": true,
+  "success": true
+}
