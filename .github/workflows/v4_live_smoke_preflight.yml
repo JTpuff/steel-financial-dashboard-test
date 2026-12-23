@@ -1,0 +1,28 @@
+name: V4 live smoke preflight
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/v4_live_smoke.yml'
+      - '.github/workflows/v4_live_smoke_preflight.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate workflow syntax and required assertions
+        run: |
+          python -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          p=Path('.github/workflows/v4_live_smoke.yml')
+          text=p.read_text()
+          config=yaml.safe_load(text)
+          assert 'jobs' in config and 'live-smoke' in config['jobs']
+          for required in ('v4.html','config/v4_target_companies.json','data/v4_verified_observations.json','workflow_run','workflow_dispatch'):
+              assert required in text, required
+          print('Live smoke workflow preflight passed')
+          PY
