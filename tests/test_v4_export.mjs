@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const html = fs.readFileSync('v4.html', 'utf8');
+const js = fs.readFileSync('v4_export.js', 'utf8');
+assert.match(html, /id="v4-export"/);
+assert.match(html, /id="v4-coverage-table"/);
+assert.match(html, /src="v4_export.js"/);
+assert.match(js, /querySelectorAll\('tbody tr'\)/);
+assert.match(js, /URL\.createObjectURL/);
+assert.match(js, /URL\.revokeObjectURL/);
+assert.match(js, /Prevent spreadsheet formula execution/);
+console.log('V4 filtered CSV export structure passed');
