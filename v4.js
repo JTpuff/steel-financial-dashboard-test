@@ -1,4 +1,4 @@
-/* V4 issuer selector with optional provenance-gated financial observation coverage. */
+/* V4 issuer selector: conservative, provenance-gated financial coverage. */
 (async function () {
   const company = document.getElementById('v4-company');
   const year = document.getElementById('v4-year');
@@ -19,12 +19,17 @@
       }
     } catch (error) { console.warn('V4 verified observation feed unavailable:', error.message); }
     const counts = new Map();
+    const seen = new Set();
     const ids = new Set(issuers.map(x => x.id));
     for (const fact of observations) {
-      if (!fact || fact.verification_status !== 'verified' || !ids.has(fact.company)) continue;
-      if (!/^20\d\dA$/.test(fact.period || '')) continue;
+      if (!fact || typeof fact !== 'object' || fact.verification_status !== 'verified' || !ids.has(fact.company)) continue;
+      if (!/^20(?:0[6-9]|1[0-9]|2[0-5])A$/.test(fact.period || '')) continue;
+      if (!['metric', 'reviewer', 'reviewed_at', 'source_document', 'source_url'].every(k => typeof fact[k] === 'string' && fact[k].trim())) continue;
+      if (!Number.isInteger(fact.source_page) || fact.source_page < 1) continue;
       const y = Number(fact.period.slice(0, 4));
-      if (y < 2006 || y > 2025 || !fact.reviewer || !fact.reviewed_at || !fact.source_document || !fact.source_page) continue;
+      const identity = JSON.stringify([fact.company, y, fact.metric, fact.source_document, fact.source_page, fact.revision || 'original']);
+      if (seen.has(identity)) continue;
+      seen.add(identity);
       const key = fact.company + ':' + y;
       counts.set(key, (counts.get(key) || 0) + 1);
     }
