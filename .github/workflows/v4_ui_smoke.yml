@@ -4,7 +4,11 @@ on:
     paths:
       - 'v4.html'
       - 'v4.js'
+      - 'v4_metrics.js'
+      - 'v4_export.js'
       - 'tests/test_v4_ui.mjs'
+      - 'tests/test_v4_metrics.mjs'
+      - 'tests/test_v4_export.mjs'
       - 'config/v4_target_companies.json'
       - '.github/workflows/v4_ui_smoke.yml'
   workflow_dispatch:
@@ -15,8 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node --check v4.js
+      - run: node --check v4.js && node --check v4_metrics.js && node --check v4_export.js
       - run: node tests/test_v4_ui.mjs
+      - run: node tests/test_v4_metrics.mjs
+      - run: node tests/test_v4_export.mjs
       - name: Verify issuer controls and exact tickers
         run: |
           python - <<'PY'
@@ -29,7 +35,7 @@ jobs:
               def handle_starttag(self, tag, attrs):
                   self.ids.update(v for k,v in attrs if k=='id')
           p=Elements(); p.feed(Path('v4.html').read_text())
-          assert {'v4-company','v4-year','v4-summary','v4-rows'} <= p.ids
+          assert {'v4-company','v4-year','v4-summary','v4-rows','v4-metrics','v4-metric-select','v4-export'} <= p.ids
           issuers=json.loads(Path('config/v4_target_companies.json').read_text())
           assert len(issuers)==10 and len({x['ticker'] for x in issuers})==10
           assert {x['ticker'] for x in issuers} == {'600019','000898','000932','600010','600022','000709','000825','600282','600808','601003'}
