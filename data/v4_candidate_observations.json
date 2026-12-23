@@ -1,0 +1,32 @@
+[
+  {
+    "company": "baosteel",
+    "period": "2024A",
+    "metric": "revenue",
+    "value": 322115845919.76,
+    "unit": "CNY",
+    "verification_status": "candidate",
+    "source_document": "Baoshan Iron & Steel Co., Ltd. 2024 Annual Report",
+    "source_url": "https://<scrubbed-url-domain>/finalpage/2025-04-26/1223329102.PDF",
+    "source_section": "Financial Report / Consolidated Income Statement / Operating revenue / 2024",
+    "source_page": null,
+    "reviewer": null,
+    "reviewed_at": null,
+    "verification_note": "Amount independently located in consolidated income statement and audit key matter; physical PDF page still requires visual verification. Do not promote until reviewed."
+  },
+  {
+    "company": "baosteel",
+    "period": "2023A",
+    "metric": "revenue",
+    "value": 344500428314.62,
+    "unit": "CNY",
+    "verification_status": "candidate",
+    "source_document": "Baoshan Iron & Steel Co., Ltd. 2024 Annual Report",
+    "source_url": "https://<scrubbed-url-domain>/finalpage/2025-04-26/1223329102.PDF",
+    "source_section": "Financial Report / Consolidated Income Statement / Operating revenue / 2023 comparative column",
+    "source_page": null,
+    "reviewer": null,
+    "reviewed_at": null,
+    "verification_note": "Comparative figure from FY2024 consolidated statement, not yet checked against original FY2023 report. Do not promote until cross-checked."
+  }
+]
