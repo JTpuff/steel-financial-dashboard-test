@@ -14,6 +14,10 @@ CANONICAL = {
     'taiyuan': '000825.SZ', 'nanjing': '600282.SS',
     'maanshan': '600808.SS', 'liuzhou': '601003.SS',
 }
+METRICS = frozenset({'revenue', 'net_profit_attributable_to_parent',
+                     'operating_cash_flow_net', 'total_assets'})
+EXPECTED_KEYS = {('hebei', period, metric)
+                 for period in ('2023A', '2024A') for metric in METRICS}
 
 
 def read_json(path):
@@ -66,7 +70,7 @@ def audit(root=ROOT):
             raise ValueError('Stock/flow date mismatch')
         source = row.get('source_url', '')
         expected_source = '1219869297.PDF' if year == '2023' else '1223280456.PDF'
-        if not source.startswith('https://static.cninfo.com.cn/finalpage/') or not source.endswith(expected_source):
+        if not source.startswith('https://<scrubbed-url-domain>/finalpage/') or not source.endswith(expected_source):
             raise ValueError('Not the designated original fiscal-year report')
         if year == '2023' and not str(row.get('corroboration_source_url', '')).endswith('1223280456.PDF'):
             raise ValueError('Missing 2024 comparative corroboration')
@@ -78,6 +82,10 @@ def audit(root=ROOT):
             raise ValueError('Unauthorised reviewer claim on staged candidate')
         issues.append({'candidate': '/'.join(key), 'status': 'blocked_from_verified',
                        'remaining': ['physical_pdf_page_not_checked', 'independent_review_missing']})
+    if seen != EXPECTED_KEYS:
+        missing = sorted(EXPECTED_KEYS - seen)
+        unexpected = sorted(seen - EXPECTED_KEYS)
+        raise ValueError(f'Incomplete or unexpected HBIS metric coverage: missing={missing}, unexpected={unexpected}')
     return {'canonical_issuer_count': len(actual), 'legacy_issuers_preserved': sorted(set(legacy_map) - set(actual)),
             'staged_hbis_candidates': len(rows), 'eligible_for_verified': 0, 'candidate_blockers': issues,
             'note': 'Read-only schema audit, not an independent verification of original PDF pages or issuer financial statements.'}
