@@ -1,0 +1,45 @@
+name: V4 Candidate Integrity Audit
+on:
+  pull_request:
+    paths:
+      - 'data/v4_hbis_candidates_2023_2024.json'
+      - 'scripts/audit_v4_candidate_readiness.py'
+      - 'tests/test_v4_hbis_candidates.py'
+      - 'tests/test_audit_v4_candidate_readiness.py'
+      - 'tests/test_v4_hbis_completeness.py'
+      - '.github/workflows/v4_candidate_audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  candidate-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - name: Run focused candidate audit tests
+        id: candidate_tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -vv -ra tests/test_v4_hbis_candidates.py tests/test_audit_v4_candidate_readiness.py tests/test_v4_hbis_completeness.py 2>&1 | tee candidate-audit.log
+      - name: Read-only candidate audit
+        if: success()
+        run: python -m scripts.audit_v4_candidate_readiness
+      - name: Report bounded failure diagnostics on same-repo PR
+        if: failure() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          if [ -f candidate-audit.log ]; then
+            summary=$(tail -n 45 candidate-audit.log | sed -E 's/([A-Za-z0-9_]*(TOKEN|SECRET|PASSWORD|KEY)[A-Za-z0-9_]*=)[^ ]+/\1[redacted]/Ig')
+            printf 'V4 candidate audit failed in run %s. Last 45 test-output lines (credentials redacted):\n\n```text\n%s\n```\n' "$GITHUB_RUN_ID" "$summary" > candidate-diagnostic.md
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file candidate-diagnostic.md
+          fi
