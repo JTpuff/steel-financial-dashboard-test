@@ -1,0 +1,39 @@
+name: V4 live Pages smoke
+on:
+  workflow_run:
+    workflows: ['GitHub Pages Deployment']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-smoke:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify published V4 page and feeds
+        env:
+          BASE: <scrubbed-url-domain> github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          python - <<'PY'
+          import json, os, time, urllib.request
+          base=os.environ['BASE'].rstrip('/')
+          def fetch(path):
+              url=base+'/'+path
+              last=None
+              for _ in range(5):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'v4-pages-smoke'}),timeout=20) as r:
+                          if r.status != 200: raise RuntimeError(f'{path}: HTTP {r.status}')
+                          return r.read().decode('utf-8')
+                  except Exception as exc:
+                      last=exc; time.sleep(6)
+              raise RuntimeError(f'{path}: {last}')
+          html=fetch('v4.html')
+          assert 'Steel Financial Dashboard V4.0' in html
+          issuers=json.loads(fetch('config/v4_target_companies.json'))
+          assert isinstance(issuers,list) and len(issuers)==10
+          observations=json.loads(fetch('data/v4_verified_observations.json'))
+          assert isinstance(observations,list)
+          print(f'LIVE V4 OK: {len(issuers)} issuers, {len(observations)} verified observations; {base}/v4.html')
+          PY
