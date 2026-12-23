@@ -18,6 +18,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check Pages enablement with actionable diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          status=$(curl -sS -o /tmp/pages-status.json -w '%{http_code}' \
+            -H 'Accept: application/vnd.github+json' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "https://<scrubbed-url-domain>/repos/$GH_REPO/pages")
+          if [ "$status" = 404 ]; then
+            echo '::error::GitHub Pages is not enabled or is inaccessible. Open repository Settings > Pages, set Build and deployment Source to GitHub Actions, and Save.'
+            echo '### GitHub Pages not enabled' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Repository Settings > Pages > Build and deployment > Source: GitHub Actions > Save.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if [ "$status" != 200 ]; then
+            echo "::error::Pages API returned HTTP $status; check repository Pages permissions/settings."
+            exit 1
+          fi
+          echo 'GitHub Pages site exists.'
       - uses: actions/configure-pages@v5
       - name: Check required static data and V4 source feeds
         run: |
