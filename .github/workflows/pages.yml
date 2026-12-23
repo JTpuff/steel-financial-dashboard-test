@@ -19,16 +19,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Check required static data
+      - name: Check required static data and V4 source feeds
         run: |
           python - <<'PY'
           from pathlib import Path
           import json
-          for name in ['companies','dashboard','segments','prices','reports_index','fx','data_coverage']:
+          for name in ['companies','dashboard','segments','prices','reports_index','fx','data_coverage','v4_verified_observations']:
               p=Path('data')/(name+'.json')
               assert p.is_file(),p
-              json.loads(p.read_text())
+              json.loads(p.read_text(encoding='utf-8'))
+          issuers=json.loads(Path('config/v4_target_companies.json').read_text(encoding='utf-8'))
+          assert isinstance(issuers,list) and len(issuers)==10
+          assert Path('v4.html').is_file()
           PY
+      - name: Validate V4 verified feed provenance
+        run: python scripts/v4_verified_feed_gate.py
+      - name: Test V4 standalone page
+        run: python -m unittest discover -s tests -p 'test_v4_standalone_page.py' -v
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
