@@ -32,24 +32,26 @@ jobs:
           already=$(gh issue view "$issue" --repo "$GH_REPO" --json comments --jq '[.comments[].body | select(startswith("Automated Copilot cloud-agent task created:"))] | length')
           if [ "$already" -gt 0 ]; then echo 'Already dispatched'; exit 0; fi
           diagnose() {
-            local stage="$1" status="$2"
-            echo "::error::Agent dispatch $stage HTTP $status; check Agent tasks permission and API entitlement"
-            gh issue comment "$issue" --repo "$GH_REPO" --body "V4 agent dispatch diagnostic: $stage HTTP $status (run $GITHUB_RUN_ID). No credential logged. Check Agent tasks repository permission and account entitlement." || true
+            local stage="$1"
+            echo "::error::Agent dispatch failed at $stage; see GitHub CLI API response above."
+            gh issue comment "$issue" --repo "$GH_REPO" --body "V4 agent dispatch diagnostic: $stage failed (run $GITHUB_RUN_ID). No credential logged." || true
           }
-          if [ -z "${AGENT_TOKEN:-}" ]; then diagnose token missing; exit 1; fi
-          api="https://<scrubbed-url-domain>/agents/repos/$GH_REPO/tasks"
-          tasks=$(mktemp); response=$(mktemp)
-          trap 'rm -f "$tasks" "$response"' EXIT
-          headers=(-H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2026-03-10' -H "Authorization: Bearer $AGENT_TOKEN")
-          code=$(curl --silent --show-error -o "$tasks" -w '%{http_code}' "${headers[@]}" "$api")
-          if [ "$code" != 200 ]; then diagnose list "$code"; exit 1; fi
+          if [ -z "${AGENT_TOKEN:-}" ]; then diagnose missing-token; exit 1; fi
+          # Relative gh api paths avoid malformed or rewritten hostname literals.
+          endpoint="/agents/repos/$GH_REPO/tasks"
+          tasks=$(mktemp); response=$(mktemp); payload=$(mktemp)
+          trap 'rm -f "$tasks" "$response" "$payload"' EXIT
+          if ! GH_TOKEN="$AGENT_TOKEN" gh api -H 'X-GitHub-Api-Version: 2026-03-10' "$endpoint" > "$tasks"; then
+            diagnose list-tasks; exit 1
+          fi
           if ! jq -e '(.tasks | type) == "array" and all(.tasks[]; (.state // "") | IN("completed", "failed", "cancelled", "timed_out"))' "$tasks" >/dev/null; then
             echo 'Active task or unknown task-list format: fail closed'; exit 0
           fi
           prompt="Continue Steel Financial Dashboard V4.0 issue #$issue. Read PR #1 and V4 backlog on feat/v4-data-integrity-foundation. Implement one bounded code task with tests and source provenance. Preserve all historical datasets and PDFs. Create a draft PR; never fabricate data, merge, or deploy."
-          payload=$(jq -n --arg prompt "$prompt" '{prompt:$prompt,base_ref:"main",create_pull_request:true}')
-          code=$(curl --silent --show-error -o "$response" -w '%{http_code}' -X POST "${headers[@]}" -d "$payload" "$api")
-          if [ "$code" != 200 ] && [ "$code" != 201 ] && [ "$code" != 202 ]; then diagnose create "$code"; exit 1; fi
+          jq -n --arg prompt "$prompt" '{prompt:$prompt,base_ref:"main",create_pull_request:true}' > "$payload"
+          if ! GH_TOKEN="$AGENT_TOKEN" gh api -H 'X-GitHub-Api-Version: 2026-03-10' --method POST --input "$payload" "$endpoint" > "$response"; then
+            diagnose create-task; exit 1
+          fi
           id=$(jq -r '.id // .task_id // .task.id // empty' "$response")
-          if [ -z "$id" ]; then diagnose response invalid; exit 1; fi
+          if [ -z "$id" ]; then diagnose missing-task-id; exit 1; fi
           gh issue comment "$issue" --repo "$GH_REPO" --body "Automated Copilot cloud-agent task created: $id. Awaiting draft PR and test evidence; NOT completed."
