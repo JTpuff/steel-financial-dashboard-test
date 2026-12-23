@@ -7,10 +7,13 @@ on:
       - 'v4_metrics.js'
       - 'v4_export.js'
       - 'v4_trends.js'
+      - 'data/v4_candidate_observations.json'
+      - 'data/v4_verified_observations.json'
       - 'tests/test_v4_ui.mjs'
       - 'tests/test_v4_metrics.mjs'
       - 'tests/test_v4_export.mjs'
       - 'tests/test_v4_trends.mjs'
+      - 'tests/test_v4_real_data_staging.mjs'
       - 'config/v4_target_companies.json'
       - '.github/workflows/v4_ui_smoke.yml'
   workflow_dispatch:
@@ -26,6 +29,7 @@ jobs:
       - run: node tests/test_v4_metrics.mjs
       - run: node tests/test_v4_export.mjs
       - run: node tests/test_v4_trends.mjs
+      - run: node tests/test_v4_real_data_staging.mjs
       - name: Verify issuer controls and exact tickers
         run: |
           python - <<'PY'
