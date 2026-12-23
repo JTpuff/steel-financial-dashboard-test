@@ -19,18 +19,27 @@
       }
     } catch (error) { console.warn('V4 verified observation feed unavailable:', error.message); }
     const counts = new Map();
-    const seen = new Set();
+    const accepted = new Map();
+    const conflicted = new Set();
     const ids = new Set(issuers.map(x => x.id));
     for (const fact of observations) {
       if (!fact || typeof fact !== 'object' || fact.verification_status !== 'verified' || !ids.has(fact.company)) continue;
       if (!/^20(?:0[6-9]|1[0-9]|2[0-5])A$/.test(fact.period || '')) continue;
       if (!['metric', 'reviewer', 'reviewed_at', 'source_document', 'source_url'].every(k => typeof fact[k] === 'string' && fact[k].trim())) continue;
       if (!Number.isInteger(fact.source_page) || fact.source_page < 1) continue;
-      const y = Number(fact.period.slice(0, 4));
-      const identity = JSON.stringify([fact.company, y, fact.metric, fact.source_document, fact.source_page, fact.revision || 'original']);
-      if (seen.has(identity)) continue;
-      seen.add(identity);
-      const key = fact.company + ':' + y;
+      const key = JSON.stringify([fact.company, fact.period, fact.metric]);
+      if (conflicted.has(key)) continue;
+      // Byte-equivalent duplicates are one observation; different versions
+      // of the same metric/year are withheld pending reconciliation.
+      const fingerprint = JSON.stringify(fact);
+      if (accepted.has(key)) {
+        if (accepted.get(key).fingerprint !== fingerprint) { accepted.delete(key); conflicted.add(key); }
+        continue;
+      }
+      accepted.set(key, {fact, fingerprint});
+    }
+    for (const {fact} of accepted.values()) {
+      const key = fact.company + ':' + fact.period.slice(0, 4);
       counts.set(key, (counts.get(key) || 0) + 1);
     }
     const all = document.createElement('option'); all.value = ''; all.textContent = 'All 10 companies'; company.appendChild(all);
