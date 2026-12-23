@@ -1,5 +1,4 @@
 name: V4 Copilot Agent Dispatch
-# Launch at most one cloud-agent task; never merge or deploy automatically.
 on:
   push:
     branches: [main]
@@ -38,6 +37,13 @@ jobs:
             echo 'No unassigned continuation issue; no task launched.'
             exit 0
           fi
+          # Once a task was created for an issue, never launch another for that issue.
+          # This remains safe if a previous task has already finished.
+          dispatched=$(GH_TOKEN="$READ_TOKEN" gh issue view "$issue" --repo "$GH_REPO" --json comments --jq '[.comments[].body | select(startswith("Automated Copilot cloud-agent task created:"))] | length')
+          if [ "$dispatched" -gt 0 ]; then
+            echo "Issue #$issue already dispatched; no duplicate agent task."
+            exit 0
+          fi
           tasks=$(mktemp)
           response=$(mktemp)
           trap 'rm -f "$tasks" "$response"' EXIT
@@ -50,7 +56,6 @@ jobs:
             jq -r '.message // empty' "$tasks" 2>/dev/null || true
             exit 1
           fi
-          # Unknown response shapes and nonterminal task states fail closed.
           if ! jq -e 'def done: (.state // .status // "") | IN("completed", "failed", "cancelled", "canceled", "timed_out"); if type == "array" then all(.[]; done) elif (.tasks | type) == "array" then all(.tasks[]; done) else false end' "$tasks" >/dev/null; then
             echo 'An agent task may still be active, or response format is unknown; no new task launched.'
             exit 0
