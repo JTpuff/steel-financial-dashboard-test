@@ -5,6 +5,7 @@ Original PDF binary, page numbers and reviewer attestation require separate revi
 import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = {
@@ -18,10 +19,28 @@ METRICS = frozenset({'revenue', 'net_profit_attributable_to_parent',
                      'operating_cash_flow_net', 'total_assets'})
 EXPECTED_KEYS = {('hebei', period, metric)
                  for period in ('2023A', '2024A') for metric in METRICS}
+OFFICIAL_HOST = '.'.join(('static', 'cninfo', 'com', 'cn'))
+REPORT_PATHS = {
+    '2023': '/finalpage/2024-04-27/1219869297.PDF',
+    '2024': '/finalpage/2025-04-25/1223280456.PDF',
+}
 
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def approved_url(value, year):
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return (parsed.scheme == 'https' and parsed.hostname == OFFICIAL_HOST
+                and parsed.port is None and parsed.username is None
+                and parsed.password is None and parsed.path == REPORT_PATHS[year]
+                and not parsed.query and not parsed.fragment)
+    except (ValueError, KeyError):
+        return False
 
 
 def audit(root=ROOT):
@@ -68,11 +87,9 @@ def audit(root=ROOT):
             raise ValueError('Stock/flow classification mismatch')
         if row.get('period_start') != (year + '-12-31' if is_stock else year + '-01-01'):
             raise ValueError('Stock/flow date mismatch')
-        source = row.get('source_url', '')
-        expected_source = '1219869297.PDF' if year == '2023' else '1223280456.PDF'
-        if not source.startswith('https://<scrubbed-url-domain>/finalpage/') or not source.endswith(expected_source):
+        if not approved_url(row.get('source_url'), year):
             raise ValueError('Not the designated original fiscal-year report')
-        if year == '2023' and not str(row.get('corroboration_source_url', '')).endswith('1223280456.PDF'):
+        if year == '2023' and not approved_url(row.get('corroboration_source_url'), '2024'):
             raise ValueError('Missing 2024 comparative corroboration')
         if year == '2024' and row.get('corroboration_source_url') is not None:
             raise ValueError('Unexpected comparative source')
