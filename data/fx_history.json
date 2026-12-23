@@ -13914,6 +13914,17 @@
       "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A",
       "source_type": "official_ECB_EUR_cross_not_CFETS_parity",
       "usd_per_eur": 1.0707
+    },
+    {
+      "cny_per_eur": 7.1692,
+      "cny_per_hkd": 0.8560341018997242,
+      "cny_per_usd": 6.706454630495791,
+      "date": "2026-12-22",
+      "hkd_per_eur": 8.3749,
+      "retrieved_at": "2026-12-23T08:31:40+00:00",
+      "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A",
+      "source_type": "official_ECB_EUR_cross_not_CFETS_parity",
+      "usd_per_eur": 1.069
     }
   ],
   "schema_version": "4.0"

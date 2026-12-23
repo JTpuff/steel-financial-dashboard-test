@@ -1,12 +1,12 @@
 {
   "cny_per_other": {
-    "HKD": 0.8561784351145039
+    "HKD": 0.8560341018997242
   },
-  "cny_per_usd": 6.7042121976277205,
+  "cny_per_usd": 6.706454630495791,
   "note": "Manual USD/CNY may be entered in browser for display only; HKD requires separate official rate.",
   "quote": "CNY per USD (ECB EUR-cross, not CFETS parity)",
-  "rate_date": "2026-12-21",
-  "retrieved_at": "2026-12-22T08:30:56+00:00",
+  "rate_date": "2026-12-22",
+  "retrieved_at": "2026-12-23T08:31:40+00:00",
   "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY+HKD.EUR.SP00.A",
   "source_type": "official_ECB_EUR_cross_not_CFETS_parity",
   "status": "parsed_official_cross"
