@@ -1,0 +1,23 @@
+name: V4 Pages preflight
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pages.yml'
+      - '.github/workflows/v4_pages_preflight.yml'
+      - 'v4.html'
+      - 'config/v4_target_companies.json'
+      - 'data/v4_verified_observations.json'
+  workflow_dispatch:
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/v4_verified_feed_gate.py
+      - run: python -m unittest discover -s tests -p 'test_v4_standalone_page.py' -v
+      - run: python -m unittest discover -s tests -p 'test_v4_target_universe_isolated.py' -v
