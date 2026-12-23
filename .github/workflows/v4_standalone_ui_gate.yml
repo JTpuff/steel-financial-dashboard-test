@@ -1,0 +1,19 @@
+name: V4 standalone UI gate
+on:
+  pull_request:
+    paths:
+      - 'v4.html'
+      - 'tests/test_v4_standalone_page.py'
+      - '.github/workflows/v4_standalone_ui_gate.yml'
+  workflow_dispatch:
+jobs:
+  standalone-ui:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_v4_standalone_page.py' -v
