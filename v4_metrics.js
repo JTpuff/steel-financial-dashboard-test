@@ -2,6 +2,8 @@
 (async function () {
   const mount = document.getElementById('v4-metrics');
   const selector = document.getElementById('v4-metric-select');
+  const companyFilter = document.getElementById('v4-company');
+  const yearFilter = document.getElementById('v4-year');
   if (!mount || !selector) return;
   const metrics = ['revenue', 'net_income', 'operating_cash_flow', 'total_assets', 'total_liabilities'];
   const accepted = new Map();
@@ -20,8 +22,7 @@
       if (!row.reviewer || !row.reviewed_at || !row.source_document || !row.source_url || !Number.isInteger(row.source_page) || row.source_page < 1) continue;
       if (typeof row.value !== 'number' || !Number.isFinite(row.value) || typeof row.unit !== 'string' || !row.unit.trim()) continue;
       const key = JSON.stringify([row.company, row.period, row.metric]);
-      // Once multiple facts exist for the same company/year/metric, keep it
-      // quarantined regardless of the number or order of later observations.
+      // Any duplicate key is quarantined permanently, regardless of later rows.
       if (conflicted.has(key)) continue;
       if (accepted.has(key)) { accepted.delete(key); conflicted.add(key); continue; }
       accepted.set(key, row);
@@ -29,8 +30,10 @@
     function render() {
       mount.replaceChildren();
       const metric = selector.value;
-      const items = [...accepted.values()].filter(row => row.metric === metric).sort((a,b) => a.period.localeCompare(b.period) || a.company.localeCompare(b.company));
-      if (!items.length) { mount.textContent = 'No verified ' + metric.replaceAll('_', ' ') + ' observations available. No values have been estimated.'; return; }
+      const selectedCompany = companyFilter ? companyFilter.value : '';
+      const selectedYear = yearFilter ? yearFilter.value : '';
+      const items = [...accepted.values()].filter(row => row.metric === metric && (!selectedCompany || row.company === selectedCompany) && (!selectedYear || row.period === selectedYear + 'A')).sort((a,b) => a.period.localeCompare(b.period) || a.company.localeCompare(b.company));
+      if (!items.length) { mount.textContent = 'No verified ' + metric.replaceAll('_', ' ') + ' observations available for the selected filters. No values have been estimated.'; return; }
       const table = document.createElement('table'); table.className = 'v4-table';
       const head = document.createElement('thead'); const hr = document.createElement('tr');
       for (const label of ['Company', 'Year', 'Value', 'Unit', 'Source']) { const th = document.createElement('th'); th.textContent = label; hr.appendChild(th); }
@@ -46,6 +49,9 @@
       }
       table.appendChild(body); mount.appendChild(table);
     }
-    selector.addEventListener('change', render); render();
+    selector.addEventListener('change', render);
+    if (companyFilter) companyFilter.addEventListener('change', render);
+    if (yearFilter) yearFilter.addEventListener('change', render);
+    render();
   } catch (error) { mount.textContent = 'Metric comparison unavailable: ' + error.message; }
 })();
