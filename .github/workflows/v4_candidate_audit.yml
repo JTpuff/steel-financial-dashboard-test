@@ -1,0 +1,26 @@
+name: V4 Candidate Integrity Audit
+on:
+  pull_request:
+    paths:
+      - 'data/v4_hbis_candidates_2023_2024.json'
+      - 'scripts/audit_v4_candidate_readiness.py'
+      - 'tests/test_v4_hbis_candidates.py'
+      - 'tests/test_audit_v4_candidate_readiness.py'
+      - 'tests/test_v4_hbis_completeness.py'
+      - '.github/workflows/v4_candidate_audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - name: Run focused candidate audit tests
+        run: python -m pytest -vv -ra tests/test_v4_hbis_candidates.py tests/test_audit_v4_candidate_readiness.py tests/test_v4_hbis_completeness.py
+      - name: Read-only candidate audit
+        run: python -m scripts.audit_v4_candidate_readiness
