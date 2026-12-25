@@ -58393,6 +58393,18 @@
       "verification_status": "parsed"
     },
     {
+      "adjusted_close": 1.6200000047683716,
+      "close": 1.6200000047683716,
+      "company": "anggang",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:52.886125+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/000898.SZ?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
       "adjusted_close": 64.2448959350586,
       "close": 89.07929992675781,
       "company": "arcelormittal",
@@ -118813,6 +118825,18 @@
       "verification_status": "parsed"
     },
     {
+      "adjusted_close": 61.619998931884766,
+      "close": 61.619998931884766,
+      "company": "arcelormittal",
+      "currency": "USD",
+      "date": "2026-12-24",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:51.730648+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/MT?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
       "adjusted_close": 3.326072931289673,
       "close": 7.679999828338623,
       "company": "baosteel",
@@ -177200,6 +177224,18 @@
       "date": "2026-12-24",
       "price_type": "raw_unadjusted_eod",
       "retrieved_at": "2026-12-24T03:00:02.196853+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/600019.SS?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
+      "adjusted_close": 5.880000114440918,
+      "close": 5.880000114440918,
+      "company": "baosteel",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:52.018117+00:00",
       "source_type": "third_party_yahoo_chart",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/600019.SS?range=20y&interval=1d",
       "verification_status": "parsed"
@@ -294817,6 +294853,18 @@
       "verification_status": "parsed"
     },
     {
+      "adjusted_close": 12.949999809265137,
+      "close": 12.949999809265137,
+      "company": "citic_special",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:54.082283+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/000708.SZ?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
       "adjusted_close": 2.264683246612549,
       "close": 3.2125000953674316,
       "company": "hebei",
@@ -353204,6 +353252,18 @@
       "date": "2026-12-24",
       "price_type": "raw_unadjusted_eod",
       "retrieved_at": "2026-12-24T03:00:04.338655+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/000709.SZ?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
+      "adjusted_close": 1.7799999713897705,
+      "close": 1.7799999713897705,
+      "company": "hebei",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:54.390042+00:00",
       "source_type": "third_party_yahoo_chart",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/000709.SZ?range=20y&interval=1d",
       "verification_status": "parsed"
@@ -411601,6 +411661,18 @@
       "verification_status": "parsed"
     },
     {
+      "adjusted_close": 1.909999966621399,
+      "close": 1.909999966621399,
+      "company": "maanshan",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:53.784293+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/600808.SS?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
       "adjusted_close": 1.0646172761917114,
       "close": 2.1111109256744385,
       "company": "nanjing",
@@ -469988,6 +470060,18 @@
       "date": "2026-12-24",
       "price_type": "raw_unadjusted_eod",
       "retrieved_at": "2026-12-24T03:00:03.542587+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/600282.SS?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
+      "adjusted_close": 4.539999961853027,
+      "close": 4.539999961853027,
+      "company": "nanjing",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:53.485755+00:00",
       "source_type": "third_party_yahoo_chart",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/600282.SS?range=20y&interval=1d",
       "verification_status": "parsed"
@@ -528385,6 +528469,18 @@
       "verification_status": "parsed"
     },
     {
+      "adjusted_close": 2.640000104904175,
+      "close": 2.640000104904175,
+      "company": "shougang",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:53.179669+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/000959.SZ?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
       "adjusted_close": 2.220573663711548,
       "close": 3.1142849922180176,
       "company": "valin",
@@ -586772,6 +586868,18 @@
       "date": "2026-12-24",
       "price_type": "raw_unadjusted_eod",
       "retrieved_at": "2026-12-24T03:00:02.461259+00:00",
+      "source_type": "third_party_yahoo_chart",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/000932.SZ?range=20y&interval=1d",
+      "verification_status": "parsed"
+    },
+    {
+      "adjusted_close": 3.25,
+      "close": 3.25,
+      "company": "valin",
+      "currency": "CNY",
+      "date": "2026-12-25",
+      "price_type": "raw_unadjusted_eod",
+      "retrieved_at": "2026-12-25T02:59:52.312089+00:00",
       "source_type": "third_party_yahoo_chart",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/000932.SZ?range=20y&interval=1d",
       "verification_status": "parsed"
