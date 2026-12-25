@@ -29,8 +29,8 @@
     "fx_ecb": {
       "changed_records": 1,
       "errors": [],
-      "last_attempt": "2026-12-24T08:35:04+00:00",
-      "last_successful_update": "2026-12-24T08:35:04+00:00",
+      "last_attempt": "2026-12-25T08:30:45+00:00",
+      "last_successful_update": "2026-12-25T08:30:45+00:00",
       "processed": 60,
       "status": "updated"
     },
